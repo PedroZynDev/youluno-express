@@ -776,7 +776,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
 
   return (
     <div className="flex flex-col h-full">
-      <AppHeader icon={Sparkles} title="Canvix agent" onClose={onClose} />
+      <AppHeader icon={Sparkles} title="Youluno IA" onClose={onClose} />
 
       {aiLoaded && !aiConfigured && (
         <div data-testid="agent-no-provider" className="mx-3 mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-[12px] text-amber-200">

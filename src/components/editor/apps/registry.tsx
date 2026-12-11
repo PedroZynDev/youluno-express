@@ -44,7 +44,7 @@ export const CANVIX_APPS: CanvixApp[] = [
   // itself and runs the whole pipeline autonomously — map the
   // canvas (occupancy), plan the geometry into the free space,
   // build, check and fix overlap, verify against the brief, stop.
-  { id: 'ai', name: 'Canvix AI', desc: 'One agent — describe what you want; it maps, plans, builds, checks and verifies by itself', icon: Bot, color: '#EF4444', content: AssistantApp },
+  { id: 'ai', name: 'Youluno IA', desc: 'Descreva o que deseja criar para montar e ajustar seu layout automaticamente', icon: Bot, color: '#EF4444', content: AssistantApp },
   { id: 'charts', name: 'Charts', desc: 'Bar, line & donut charts as editable shapes', icon: BarChart3, color: '#EF4444', content: ChartsApp },
   { id: 'qr', name: 'QR generator', desc: 'Turn any link or text into a QR code', icon: QrCode, color: '#3B82F6', content: QRApp },
   { id: 'icons', name: 'Icons', desc: '562 offline icons + the Iconify universe online', icon: Shapes, color: '#02C0CC', content: IconsApp },
