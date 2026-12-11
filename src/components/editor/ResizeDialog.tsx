@@ -117,7 +117,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       aria-pressed={active}
                       className={cn(
                         'flex items-center gap-2.5 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-left transition-colors group',
-                        active ? 'bg-[#7630D7] border-transparent' : 'hover:bg-white/10'
+                        active ? 'bg-[#EF4444] border-transparent' : 'hover:bg-white/10'
                       )}
                     >
                       <span
@@ -128,7 +128,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       >
                         {active && (
                           <svg viewBox="0 0 12 12" className="w-3 h-3">
-                            <path d="M2 6l2.5 2.5L10 3" fill="none" stroke="#7630D7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M2 6l2.5 2.5L10 3" fill="none" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
                         )}
                       </span>

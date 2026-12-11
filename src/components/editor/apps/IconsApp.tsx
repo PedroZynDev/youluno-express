@@ -18,7 +18,7 @@ const PAGE_SIZE = 48
  */
 export function IconsApp({ onClose }: AppPanelProps) {
   const [query, setQuery] = useState('')
-  const [fill, setFill] = useState('#7630D7')
+  const [fill, setFill] = useState('#EF4444')
   const [source, setSource] = useState<'offline' | 'online'>('offline')
   const [shown, setShown] = useState(PAGE_SIZE)
   const [online, setOnline] = useState<string[]>([])
@@ -115,7 +115,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           className={cn(
             'flex-1 h-8 rounded-lg text-[11px] font-semibold border transition-colors flex items-center justify-center gap-1.5',
             source === 'offline'
-              ? 'bg-[#7630D7] text-white border-transparent'
+              ? 'bg-[#EF4444] text-white border-transparent'
               : 'border-white/12 text-white/60 hover:text-white'
           )}
           aria-pressed={source === 'offline'}
@@ -127,7 +127,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           className={cn(
             'flex-1 h-8 rounded-lg text-[11px] font-semibold border transition-colors flex items-center justify-center gap-1.5',
             source === 'online'
-              ? 'bg-[#7630D7] text-white border-transparent'
+              ? 'bg-[#EF4444] text-white border-transparent'
               : 'border-white/12 text-white/60 hover:text-white'
           )}
           aria-pressed={source === 'online'}
@@ -145,7 +145,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
                 onClick={() => addIconPath(icon.d, fill)}
                 className={cn(
                   'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[80px]',
-                  'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
+                  'hover:border-[#EF4444] hover:bg-[#EF4444]/10 transition-all'
                 )}
                 aria-label={`Add icon ${icon.name}`}
                 title={`${icon.name} — vector, recolourable`}
@@ -186,7 +186,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
                   onClick={() => void insertOnline(ref)}
                   className={cn(
                     'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[80px]',
-                    'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
+                    'hover:border-[#EF4444] hover:bg-[#EF4444]/10 transition-all'
                   )}
                   aria-label={`Add icon ${ref}`}
                   title={`${ref} — image insert`}

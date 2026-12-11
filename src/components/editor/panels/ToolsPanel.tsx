@@ -33,7 +33,7 @@ export function ToolsPanel() {
               onClick={() => setTab(t.id)}
               className={cn(
                 'flex-1 h-8 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1 transition-colors',
-                tab === t.id ? 'bg-[#7630D7] text-white' : 'text-white/60 hover:text-white hover:bg-white/10'
+                tab === t.id ? 'bg-[#EF4444] text-white' : 'text-white/60 hover:text-white hover:bg-white/10'
               )}
               aria-pressed={tab === t.id}
             >
@@ -61,7 +61,7 @@ function DrawTab() {
   const drawSize = useEditorStore((s) => s.drawSize)
   const setDrawSize = useEditorStore((s) => s.setDrawSize)
 
-  const swatches = ['#FFFFFF', '#0F1015', '#7630D7', '#02C0CC', '#FF5C8A', '#FFD166', '#22C55E', '#3B82F6', '#F97316', '#EF4444']
+  const swatches = ['#FFFFFF', '#0F1015', '#EF4444', '#02C0CC', '#FF5C8A', '#FFD166', '#22C55E', '#3B82F6', '#F97316', '#EF4444']
 
   return (
     <div className="p-4 space-y-4">
@@ -78,7 +78,7 @@ function DrawTab() {
           onClick={() => setTool('draw')}
           className={cn(
             'flex-1 h-11 rounded-xl border font-semibold text-[13px] flex items-center justify-center gap-2 transition-colors',
-            tool === 'draw' ? 'bg-[#7630D7] border-transparent text-white' : 'bg-white/[0.05] border-white/10 text-white/70 hover:bg-white/10'
+            tool === 'draw' ? 'bg-[#EF4444] border-transparent text-white' : 'bg-white/[0.05] border-white/10 text-white/70 hover:bg-white/10'
           )}
           aria-pressed={tool === 'draw'}
         >
@@ -88,7 +88,7 @@ function DrawTab() {
           onClick={() => setTool('select')}
           className={cn(
             'flex-1 h-11 rounded-xl border font-semibold text-[13px] flex items-center justify-center gap-2 transition-colors',
-            tool === 'select' ? 'bg-[#7630D7] border-transparent text-white' : 'bg-white/[0.05] border-white/10 text-white/70 hover:bg-white/10'
+            tool === 'select' ? 'bg-[#EF4444] border-transparent text-white' : 'bg-white/[0.05] border-white/10 text-white/70 hover:bg-white/10'
           )}
           aria-pressed={tool === 'select'}
         >
@@ -130,7 +130,7 @@ function DrawTab() {
           max={48}
           value={drawSize}
           onChange={(e) => setDrawSize(parseInt(e.target.value, 10))}
-          className="w-full accent-[#7630D7]"
+          className="w-full accent-[#EF4444]"
           aria-label="Brush size"
         />
         <div className="mt-2 h-10 rounded-xl bg-white/[0.05] flex items-center justify-center">
@@ -209,7 +209,7 @@ function PositionTab() {
 
   void page
 
-  const btn = 'flex-1 h-10 rounded-xl bg-white/[0.05] hover:bg-[#7630D7] text-white flex items-center justify-center transition-colors'
+  const btn = 'flex-1 h-10 rounded-xl bg-white/[0.05] hover:bg-[#EF4444] text-white flex items-center justify-center transition-colors'
 
   return (
     <div className="p-4 space-y-4">
@@ -238,10 +238,10 @@ function PositionTab() {
       <div>
         <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Flip</h4>
         <div className="grid grid-cols-2 gap-2">
-          <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#7630D7] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('x')}>
+          <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#EF4444] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('x')}>
             <FlipHorizontal2 size={15} /> Horizontal
           </button>
-          <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#7630D7] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('y')}>
+          <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#EF4444] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('y')}>
             <FlipVertical2 size={15} /> Vertical
           </button>
         </div>

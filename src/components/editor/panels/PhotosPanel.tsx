@@ -297,7 +297,7 @@ export function PhotosPanel() {
                     key={t.id}
                     onClick={() => void addStock(t)}
                     disabled={busyTile !== null}
-                    className="group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10 hover:border-[#7630D7] transition-colors bg-[#0F1015] disabled:opacity-60"
+                    className="group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10 hover:border-[#EF4444] transition-colors bg-[#0F1015] disabled:opacity-60"
                     aria-label={`Add stock photo by ${t.credit.author}`}
                     title={`${t.credit.provider} · ${t.credit.author} — ${t.credit.license}`}
                   >
@@ -315,7 +315,7 @@ export function PhotosPanel() {
                     </span>
 
                     <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
-                      <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
+                      <span className="h-8 px-3 rounded-full bg-[#EF4444] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
                         {isBusy ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
                         {isBusy ? 'Adding…' : 'Add'}
                       </span>
@@ -340,7 +340,7 @@ export function PhotosPanel() {
               onClick={() => add(p)}
               className={cn(
                 'group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10',
-                'hover:border-[#7630D7] transition-colors'
+                'hover:border-[#EF4444] transition-colors'
               )}
               aria-label={`Add photo ${p.cat}`}
             >
@@ -353,7 +353,7 @@ export function PhotosPanel() {
               />
               <span className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors" />
               <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
-                <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
+                <span className="h-8 px-3 rounded-full bg-[#EF4444] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
                   <Plus size={12} /> Add
                 </span>
               </span>

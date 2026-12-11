@@ -112,7 +112,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="e.g. ashiq_designs"
-                className="h-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#7630D7]/50"
+                className="h-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#EF4444]/50"
               />
             </div>
             <div className="space-y-1.5">
@@ -127,7 +127,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={mode === 'login' ? 'Your password' : 'At least 8 characters'}
-                  className="h-10 pr-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#7630D7]/50"
+                  className="h-10 pr-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#EF4444]/50"
                 />
                 <button
                   type="button"

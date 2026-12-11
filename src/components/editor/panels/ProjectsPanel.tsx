@@ -58,7 +58,7 @@ export function ProjectsPanel() {
               key={d.id}
               onClick={() => open(d)}
               className={cn(
-                'group text-left rounded-xl overflow-hidden border transition-colors hover:border-[#7630D7]',
+                'group text-left rounded-xl overflow-hidden border transition-colors hover:border-[#EF4444]',
                 d.id === designId ? 'border-[#02C0CC]' : 'border-white/10'
               )}
               aria-label={`Open design ${d.name}`}

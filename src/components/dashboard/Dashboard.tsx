@@ -550,41 +550,41 @@ export function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#1F142E] text-[#EDEEF2]">
-      {/* ── Canva-style left rail (desktop) ── */}
-      <nav className="hidden md:flex w-[72px] shrink-0 flex-col items-center bg-[#1C1229] border-r border-white/[0.06] py-3 gap-1 sticky top-0 h-screen" aria-label="Primary">
+    <div className="min-h-screen flex bg-[#09090B] text-zinc-100">
+      {/* ── Youluno Express left rail (desktop) ── */}
+      <nav className="hidden md:flex w-[72px] shrink-0 flex-col items-center bg-[#0C0C0F] border-r border-white/[0.06] py-3.5 gap-1.5 sticky top-0 h-screen" aria-label="Navegação principal">
         <button
-          onClick={() => setCustomOpen(true)}
-          className="h-9 w-9 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-lg shadow-[#7630D7]/40 transition-colors"
-          aria-label="Create a design"
-          title="Create a design"
+          onClick={() => startBlank(1280, 720, 'Thumbnail YouTube HD')}
+          className="h-9 w-9 rounded-xl bg-[#EF4444] hover:bg-[#DC2626] text-white flex items-center justify-center shadow-lg shadow-red-600/25 transition-colors"
+          aria-label="Criar nova thumbnail"
+          title="Nova Thumbnail 16:9"
         >
-          <Plus size={20} />
+          <Plus size={19} />
         </button>
-        <div className="h-3" />
+        <div className="h-2" />
         {[
-          { label: 'Home', icon: LayoutGrid, active: true },
-          { label: 'Templates', icon: LayoutTemplate, target: 'templates' },
-          { label: 'Projects', icon: FolderOpen, target: 'recents' },
-          { label: 'Brand', icon: BookMarked, target: 'brand' },
+          { label: 'Início', icon: LayoutGrid, active: true },
+          { label: 'Modelos', icon: LayoutTemplate, target: 'templates' },
+          { label: 'Projetos', icon: FolderOpen, target: 'recents' },
+          { label: 'Marca', icon: BookMarked, target: 'brand' },
         ].map((item) => (
           <button
             key={item.label}
             onClick={() => item.target && document.getElementById(`cv-${item.target}`)?.scrollIntoView({ behavior: 'smooth' })}
             className={cn(
-              'w-14 py-2.5 rounded-2xl flex flex-col items-center gap-1 transition-colors',
-              item.active ? 'bg-[#2A2C35] text-white' : 'text-white/60 hover:text-white hover:bg-white/[0.06]'
+              'w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition-colors',
+              item.active ? 'bg-white/[0.08] text-white' : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
             )}
             aria-label={item.label}
             aria-current={item.active ? 'page' : undefined}
           >
-            <item.icon size={19} />
-            <span className="text-[9px] font-medium leading-none">{item.label}</span>
+            <item.icon size={18} />
+            <span className="text-[10px] font-medium leading-none">{item.label}</span>
           </button>
         ))}
         <div className="mt-auto flex flex-col items-center gap-2">
           <div
-            className="h-9 w-9 rounded-full bg-[#141419] border border-white/10 text-white text-[13px] font-bold flex items-center justify-center select-none"
+            className="h-9 w-9 rounded-xl bg-[#141418] border border-white/[0.08] text-white text-[13px] font-extrabold flex items-center justify-center select-none"
             title="Youluno Express"
           >
             <span className="text-[#EF4444]">Y</span>
@@ -592,27 +592,27 @@ export function Dashboard() {
         </div>
       </nav>
 
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 flex flex-col bg-[#09090B]">
       {/* ── Header ── */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#1F142E]/90 backdrop-blur-lg">
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#09090B]/90 backdrop-blur-xl">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center gap-3">
           <button onClick={goLanding} aria-label="Youluno Express" className="shrink-0 md:hidden">
             <Logo size={26} />
           </button>
           <div className="relative flex-1 max-w-md">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar seus designs"
-              className="pl-10 h-10 rounded-full bg-white/[0.06] border-white/10 text-white placeholder:text-white/35 focus-visible:ring-[#7630D7]/50 focus-visible:border-[#7630D7]/60"
+              placeholder="Buscar suas thumbnails e projetos..."
+              className="pl-10 h-10 rounded-xl bg-[#121217] border-white/[0.08] text-white placeholder:text-zinc-500 focus-visible:ring-[#EF4444]/40 focus-visible:border-[#EF4444]/60"
               aria-label="Buscar designs"
             />
           </div>
           <div className="ml-auto flex items-center gap-2">
             <Button
               size="sm"
-              className="btn-cv rounded-full px-4 gap-1.5 h-10"
+              className="btn-cv rounded-xl px-4 gap-1.5 h-10 shadow-lg shadow-red-600/20"
               onClick={() => setCustomOpen(true)}
             >
               <Plus size={16} /> <span className="hidden sm:inline">Tamanho personalizado</span>
@@ -645,10 +645,10 @@ export function Dashboard() {
                       key={preset.name}
                       onClick={() => startBlank(preset.width, preset.height, preset.name)}
                       disabled={creating}
-                      className="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-[#16171D] p-4 hover:border-[#7630D7]/60 hover:bg-[#1C1E28] transition-all disabled:opacity-50"
+                      className="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-[#121217] p-4 hover:border-[#EF4444]/60 hover:bg-[#18181F] transition-all disabled:opacity-50"
                       aria-label={`Criar ${preset.name}`}
                     >
-                      <span className="h-10 w-10 rounded-xl bg-brand-gradient-soft text-[#A78BFA] flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <span className="h-10 w-10 rounded-xl bg-brand-gradient-soft text-[#F87171] flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Icon size={19} />
                       </span>
                       <span className="text-[13px] font-semibold text-center leading-tight">{preset.name}</span>
@@ -659,10 +659,10 @@ export function Dashboard() {
                 <button
                   onClick={() => setCustomOpen(true)}
                   disabled={creating}
-                  className="group flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/20 bg-transparent p-4 hover:border-[#7630D7]/60 hover:bg-[#1C1E28] transition-all disabled:opacity-50"
+                  className="group flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/20 bg-transparent p-4 hover:border-[#EF4444]/60 hover:bg-[#18181F] transition-all disabled:opacity-50"
                   aria-label="Tamanho personalizado"
                 >
-                  <span className="h-10 w-10 rounded-xl bg-brand-gradient-soft text-[#A78BFA] flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <span className="h-10 w-10 rounded-xl bg-brand-gradient-soft text-[#F87171] flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Maximize size={19} />
                   </span>
                   <span className="text-[13px] font-semibold text-center leading-tight">Personalizado</span>
@@ -675,7 +675,7 @@ export function Dashboard() {
             <section id="cv-templates" className="pt-12 scroll-mt-20">
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <h2 className="text-xl font-bold">Modelos de Thumbnail 16:9</h2>
-                <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium bg-[#7630D7] text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium bg-[#EF4444] text-white">
                   <Video size={14} /> YouTube 16:9 ({filteredTemplates.length})
                 </span>
               </div>
@@ -699,8 +699,8 @@ export function Dashboard() {
                         style={{ aspectRatio: `${t.width} / ${t.height}` }}
                       >
                         <DesignPreview page={t.pages[0]} width={t.width} height={t.height} />
-                        <div className="absolute inset-0 bg-[#7630D7]/0 group-hover:bg-[#7630D7]/15 transition-colors" />
-                        <span className="absolute top-2 right-2 h-6 w-6 rounded-full bg-[#7630D7] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="absolute inset-0 bg-[#EF4444]/0 group-hover:bg-[#EF4444]/15 transition-colors" />
+                        <span className="absolute top-2 right-2 h-6 w-6 rounded-full bg-[#EF4444] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                           <Plus size={14} />
                         </span>
                         {/* v0.17 (Wave 2): smart templates offer CSV bulk fill */}
@@ -718,7 +718,7 @@ export function Dashboard() {
                         ) : null}
                       </div>
                     </LazyCard>
-                    <div className="mt-2 text-sm font-medium truncate text-white/85 group-hover:text-[#A78BFA] transition-colors">{t.name}</div>
+                    <div className="mt-2 text-sm font-medium truncate text-white/85 group-hover:text-[#F87171] transition-colors">{t.name}</div>
                     <div className="text-xs text-white/40">{t.width} × {t.height}</div>
                   </button>
                 ))}
@@ -728,9 +728,9 @@ export function Dashboard() {
             {/* ── Brand kit ── */}
             <section id="cv-brand" className="pt-12 scroll-mt-20">
               <h2 className="text-xl font-bold">Kit de Marca</h2>
-              <div className="mt-4 rounded-2xl border border-white/10 bg-[#16171D] p-5 flex flex-col sm:flex-row items-center gap-6">
+              <div className="mt-4 rounded-2xl border border-white/10 bg-[#121217] p-5 flex flex-col sm:flex-row items-center gap-6">
                 <div className="flex gap-2">
-                  {(['#EF4444', '#FFFFFF', '#18181B', '#FACC15', '#7630D7'] as const).map((c) => (
+                  {(['#EF4444', '#FFFFFF', '#18181B', '#FACC15', '#EF4444'] as const).map((c) => (
                     <span key={c} className="h-10 w-10 rounded-xl border border-white/15" style={{ background: c }} aria-label={`Cor da marca ${c}`} />
                   ))}
                 </div>
@@ -769,7 +769,7 @@ export function Dashboard() {
                       onClick={() => setSort(mode)}
                       className={cn(
                         'h-7 px-3 rounded-full text-[11.5px] font-semibold transition-colors',
-                        sort === mode ? 'bg-[#7630D7] text-white' : 'text-white/55 hover:text-white'
+                        sort === mode ? 'bg-[#EF4444] text-white' : 'text-white/55 hover:text-white'
                       )}
                       aria-pressed={sort === mode}
                     >
@@ -786,7 +786,7 @@ export function Dashboard() {
                   className={cn(
                     'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors',
                     activeFolder === null
-                      ? 'bg-[#7630D7] text-white border-transparent'
+                      ? 'bg-[#EF4444] text-white border-transparent'
                       : 'bg-transparent border-white/12 text-white/60 hover:border-white/30 hover:text-white'
                   )}
                   aria-pressed={activeFolder === null}
@@ -799,7 +799,7 @@ export function Dashboard() {
                     className={cn(
                       'inline-flex items-center rounded-full border transition-colors',
                       activeFolder === f.id
-                        ? 'bg-[#7630D7] text-white border-transparent'
+                        ? 'bg-[#EF4444] text-white border-transparent'
                         : 'bg-transparent border-white/12 text-white/60 hover:border-white/30',
                     )}
                   >
@@ -854,7 +854,7 @@ export function Dashboard() {
                 </div>
               ) : filteredDesigns.length === 0 ? (
                 <div className="mt-6 rounded-2xl border-2 border-dashed border-white/12 p-10 text-center">
-                  <div className="mx-auto h-14 w-14 rounded-2xl bg-brand-gradient-soft flex items-center justify-center text-[#A78BFA]">
+                  <div className="mx-auto h-14 w-14 rounded-2xl bg-brand-gradient-soft flex items-center justify-center text-[#F87171]">
                     {activeFolder ? <Folder size={24} /> : <Plus size={24} />}
                   </div>
                   <p className="mt-4 font-semibold">{activeFolder ? 'This folder is empty' : 'No designs yet'}</p>
@@ -935,7 +935,7 @@ export function Dashboard() {
                                       className="gap-2"
                                     >
                                       {d.folderId === f.id ? (
-                                        <Check size={14} className="text-[#A78BFA]" />
+                                        <Check size={14} className="text-[#F87171]" />
                                       ) : (
                                         <span className="w-[14px]" />
                                       )}
@@ -987,7 +987,7 @@ export function Dashboard() {
             aria-controls="trash-list"
           >
             <ChevronDown size={18} className={cn('text-white/50 transition-transform', trashOpen ? '' : '-rotate-90')} />
-            <h2 className="text-xl font-bold group-hover:text-[#A78BFA] transition-colors">Trash</h2>
+            <h2 className="text-xl font-bold group-hover:text-[#F87171] transition-colors">Trash</h2>
             {trash !== null && (
               <span className="text-xs text-white/40 font-medium">· {trash.length} item{trash.length === 1 ? '' : 's'}</span>
             )}
@@ -1064,25 +1064,15 @@ export function Dashboard() {
       </main>
 
       {/* ── Footer ── */}
-      <footer className="mt-auto border-t border-white/[0.06] bg-[#1C1229]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5 flex items-center justify-between gap-3 text-sm text-white/40">
+      <footer className="mt-auto border-t border-white/[0.06] bg-[#0C0C0F]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 flex items-center justify-between gap-3 text-sm text-zinc-500">
           <div className="flex items-center gap-2.5">
-            <Logo size={20} />
+            <Logo size={18} />
           </div>
-          <span className="text-xs text-white/35">Youluno Express</span>
+          <span className="text-xs text-zinc-500">Youluno Express · Estúdio de Thumbnails 16:9</span>
         </div>
       </footer>
       </div>{/* end flex-1 column */}
-
-      {/* ── Canva-style “Get help” FAB ── */}
-      <button
-        onClick={() => setHelpOpen(true)}
-        className="fixed bottom-5 right-5 z-50 h-12 w-12 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-xl shadow-[#7630D7]/40 transition-colors"
-        aria-label="Get help"
-        title="Get help"
-      >
-        <CircleHelp size={22} />
-      </button>
 
       {/* ── Help & shortcuts modal ── */}
       <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
@@ -1181,7 +1171,7 @@ export function Dashboard() {
             <DialogTitle>All design sizes</DialogTitle>
             <DialogDescription className="text-white/55">
               {PRESET_GROUPS.reduce((n, g) => n + g.presets.length, 0)} presets across five categories — or{' '}
-              <button className="text-[#A78BFA] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
+              <button className="text-[#F87171] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
                 create a custom size
               </button>
               .
@@ -1219,7 +1209,7 @@ export function Dashboard() {
                           void startBlank(p.width, p.height, p.name)
                         }}
                         disabled={creating}
-                        className="flex flex-col items-start gap-0.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 hover:border-[#7630D7]/60 hover:bg-[#7630D7]/10 transition-all text-left disabled:opacity-50"
+                        className="flex flex-col items-start gap-0.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 hover:border-[#EF4444]/60 hover:bg-[#EF4444]/10 transition-all text-left disabled:opacity-50"
                         aria-label={`Create ${p.name} (${p.hint})`}
                       >
                         <span className="text-[12px] font-semibold text-white/90 truncate w-full">{p.name}</span>
@@ -1233,7 +1223,7 @@ export function Dashboard() {
             {sizeQuery.trim() && !PRESET_GROUPS.some((g) => g.presets.some((p) => p.name.toLowerCase().includes(sizeQuery.trim().toLowerCase()))) && (
               <p className="text-center text-sm text-white/40 py-6">
                 No size matches “{sizeQuery}” —{' '}
-                <button className="text-[#A78BFA] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
+                <button className="text-[#F87171] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
                   create a custom size
                 </button>
               </p>
@@ -1264,7 +1254,7 @@ export function Dashboard() {
                   ))}
                 </div>
                 <button
-                  className="mt-2 text-[11px] text-[#A78BFA] hover:underline"
+                  className="mt-2 text-[11px] text-[#F87171] hover:underline"
                   onClick={() => {
                     const header = csvTarget.fields!.map((f) => f.key).join(',')
                     const sample = csvTarget.fields!.map((f) => f.example.replace(/[,"\n]/g, ' ')).join(',')
@@ -1278,7 +1268,7 @@ export function Dashboard() {
               <input
                 type="file"
                 accept=".csv,text/csv"
-                className="block w-full text-sm text-white/70 file:mr-3 file:rounded-lg file:border-0 file:bg-[#7630D7] file:px-3 file:py-1.5 file:text-white file:text-xs file:font-semibold cursor-pointer"
+                className="block w-full text-sm text-white/70 file:mr-3 file:rounded-lg file:border-0 file:bg-[#EF4444] file:px-3 file:py-1.5 file:text-white file:text-xs file:font-semibold cursor-pointer"
                 onChange={async (e) => {
                   const file = e.target.files?.[0]
                   if (file) setCsvText(await file.text())
@@ -1290,7 +1280,7 @@ export function Dashboard() {
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
                 rows={5}
-                className="w-full rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2 text-[12px] font-mono text-white outline-none focus:border-[#7630D7] placeholder:text-white/30"
+                className="w-full rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2 text-[12px] font-mono text-white outline-none focus:border-[#EF4444] placeholder:text-white/30"
                 placeholder={'…or paste CSV here\nname,date\nAda,2026-03-14'}
                 aria-label="CSV content"
               />

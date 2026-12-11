@@ -109,8 +109,8 @@ export function McpCard() {
   return (
     <section id="cv-agents" className="pt-12 scroll-mt-20">
       <h2 className="text-xl font-bold">AI agents (MCP)</h2>
-      <div className="mt-4 rounded-2xl border border-white/10 bg-[#16171D] p-5 flex flex-col sm:flex-row items-center gap-6">
-        <div className="h-12 w-12 rounded-2xl bg-brand-gradient-soft flex items-center justify-center text-[#A78BFA] shrink-0">
+      <div className="mt-4 rounded-2xl border border-white/10 bg-[#121217] p-5 flex flex-col sm:flex-row items-center gap-6">
+        <div className="h-12 w-12 rounded-2xl bg-brand-gradient-soft flex items-center justify-center text-[#F87171] shrink-0">
           <Bot size={24} />
         </div>
         <div className="flex-1 text-center sm:text-left">
@@ -148,10 +148,10 @@ export function McpCard() {
               <Plug size={14} className="mr-1.5" /> Connect an agent
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-lg bg-[#16171D] border-white/10 text-white">
+          <DialogContent className="max-w-lg bg-[#121217] border-white/10 text-white">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Bot size={16} className="text-[#A78BFA]" /> Connect an AI agent to Canvix
+                <Bot size={16} className="text-[#F87171]" /> Connect an AI agent to Canvix
               </DialogTitle>
             </DialogHeader>
 
@@ -226,7 +226,7 @@ export function McpCard() {
               {/* ── operator rail (unchanged) ── */}
               <div className="rounded-lg border border-white/10 p-3">
                 <div className="flex items-center gap-2 text-[13px] font-medium">
-                  <Server size={14} className="text-[#A78BFA]" /> Server token (self-hosters)
+                  <Server size={14} className="text-[#F87171]" /> Server token (self-hosters)
                 </div>
                 <p className="text-[12px] text-white/50 mt-1">
                   Set{' '}

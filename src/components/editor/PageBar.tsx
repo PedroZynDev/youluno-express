@@ -74,7 +74,7 @@ export function PageBar() {
                   <DesignPreview page={p} width={ps.width} height={ps.height} />
                 </div>
               </button>
-              <span className="absolute -top-1.5 -left-1.5 h-4 min-w-4 px-0.5 rounded-full bg-[#7630D7] text-white text-[9px] font-bold flex items-center justify-center shadow">
+              <span className="absolute -top-1.5 -left-1.5 h-4 min-w-4 px-0.5 rounded-full bg-[#EF4444] text-white text-[9px] font-bold flex items-center justify-center shadow">
                 {i + 1}
               </span>
               {i === currentPage && p.notes ? (

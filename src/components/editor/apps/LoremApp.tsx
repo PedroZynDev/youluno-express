@@ -36,13 +36,13 @@ export function LoremApp({ onClose }: AppPanelProps) {
       <div className="flex gap-1.5 mb-3">
         <button
           onClick={() => setReal(false)}
-          className={cn('flex-1 h-8 rounded-lg text-[11px] font-semibold transition-colors', !real ? 'bg-[#7630D7] text-white' : 'bg-white/[0.05] text-white/60 hover:text-white')}
+          className={cn('flex-1 h-8 rounded-lg text-[11px] font-semibold transition-colors', !real ? 'bg-[#EF4444] text-white' : 'bg-white/[0.05] text-white/60 hover:text-white')}
         >
           Lorem ipsum
         </button>
         <button
           onClick={() => setReal(true)}
-          className={cn('flex-1 h-8 rounded-lg text-[11px] font-semibold transition-colors', real ? 'bg-[#7630D7] text-white' : 'bg-white/[0.05] text-white/60 hover:text-white')}
+          className={cn('flex-1 h-8 rounded-lg text-[11px] font-semibold transition-colors', real ? 'bg-[#EF4444] text-white' : 'bg-white/[0.05] text-white/60 hover:text-white')}
         >
           Real-feel copy
         </button>
@@ -63,7 +63,7 @@ export function LoremApp({ onClose }: AppPanelProps) {
             onClick={() => { setStyle(p.id); setLines(p.lines) }}
             className={cn(
               'rounded-lg border py-2 text-[11px] font-medium transition-colors',
-              style === p.id ? 'border-[#7630D7] bg-[#7630D7]/15 text-white' : 'border-white/10 text-white/60 hover:text-white'
+              style === p.id ? 'border-[#EF4444] bg-[#EF4444]/15 text-white' : 'border-white/10 text-white/60 hover:text-white'
             )}
           >
             {p.label}

@@ -180,7 +180,7 @@ export function PreviewOverlay() {
             <button
               onClick={prev}
               disabled={safeIndex === 0}
-              className={cn('absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30 disabled:hover:bg-[#16171D]/90')}
+              className={cn('absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#121217]/90 text-white flex items-center justify-center hover:bg-[#EF4444] transition-colors disabled:opacity-30 disabled:hover:bg-[#121217]/90')}
               aria-label="Previous page"
             >
               <ChevronLeft size={22} />
@@ -188,7 +188,7 @@ export function PreviewOverlay() {
             <button
               onClick={next}
               disabled={safeIndex === pages.length - 1 && !autoPlay}
-              className={cn('absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30 disabled:hover:bg-[#16171D]/90')}
+              className={cn('absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#121217]/90 text-white flex items-center justify-center hover:bg-[#EF4444] transition-colors disabled:opacity-30 disabled:hover:bg-[#121217]/90')}
               aria-label="Next page"
             >
               <ChevronRight size={22} />

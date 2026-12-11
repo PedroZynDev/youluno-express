@@ -213,7 +213,7 @@ export function UploadsPanel() {
       >
         <button
           onClick={() => fileRef.current?.click()}
-          className="w-full rounded-xl border-2 border-dashed border-white/15 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all py-8 flex flex-col items-center gap-2 text-white/50"
+          className="w-full rounded-xl border-2 border-dashed border-white/15 hover:border-[#EF4444] hover:bg-[#EF4444]/10 transition-all py-8 flex flex-col items-center gap-2 text-white/50"
           aria-label="Upload images and media"
         >
           <Upload size={22} />
@@ -311,7 +311,7 @@ export function UploadsPanel() {
                           'w-full rounded-lg overflow-hidden border transition-all aspect-square bg-[#0F1015]',
                           hasImageSelected
                             ? 'border-[#02C0CC]/60 hover:border-[#02C0CC]'
-                            : 'border-white/10 hover:border-[#7630D7]'
+                            : 'border-white/10 hover:border-[#EF4444]'
                         )}
                         title={item.name ?? undefined}
                         aria-label={hasImageSelected ? `Replace selected image with ${item.name ?? 'file'}` : `Add ${item.name ?? 'file'} to canvas`}

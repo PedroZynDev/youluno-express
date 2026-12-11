@@ -48,7 +48,7 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
 
       {searchPlaceholder && (
         <div className="px-4 pt-3 pb-2 shrink-0">
-          <div className="flex rounded-xl border border-white/10 bg-white/[0.05] focus-within:border-[#7630D7] transition-colors h-10 items-center px-3 gap-2">
+          <div className="flex rounded-xl border border-white/10 bg-white/[0.05] focus-within:border-[#EF4444] transition-colors h-10 items-center px-3 gap-2">
             <Search size={15} className="text-white/40 shrink-0" />
             <input
               value={q}
@@ -73,7 +73,7 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
             >
               <Sparkles size={14} className="text-[#02C0CC]" /> {t('Generate')}
             </button>
-            <button className="w-[104px] h-10 rounded-r-xl rounded-l-none bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[13px] font-semibold transition-colors" onClick={submit} aria-label={t('Search')}>
+            <button className="w-[104px] h-10 rounded-r-xl rounded-l-none bg-[#EF4444] hover:bg-[#DC2626] text-white text-[13px] font-semibold transition-colors" onClick={submit} aria-label={t('Search')}>
               {t('Search')}
             </button>
           </div>

@@ -132,7 +132,7 @@ export function TemplatesPanel() {
               onClick={() => setCategory(c.id)}
               className={cn(
                 'shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium border transition-colors',
-                category === c.id ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
+                category === c.id ? 'bg-[#EF4444] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
               )}
             >
               {c.label}
@@ -158,7 +158,7 @@ export function TemplatesPanel() {
                   {userTemplates.map((u) => (
                     <div
                       key={u.id}
-                      className="group relative text-left rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
+                      className="group relative text-left rounded-lg overflow-hidden border border-white/10 hover:border-[#EF4444] transition-all"
                       aria-label={`Your template ${u.name}`}
                     >
                       <button className="block w-full" onClick={() => applyUserTemplate(u)} aria-label={`Apply ${u.name}`}>
@@ -242,7 +242,7 @@ export function TemplatesPanel() {
                     value={fillValues[f.key] ?? ''}
                     onChange={(e) => setFillValues((v) => ({ ...v, [f.key]: e.target.value }))}
                     maxLength={200}
-                    className="mt-1 w-full h-10 rounded-xl bg-white/[0.06] border border-white/10 px-3 text-[13px] text-white outline-none focus:border-[#7630D7] placeholder:text-white/30"
+                    className="mt-1 w-full h-10 rounded-xl bg-white/[0.06] border border-white/10 px-3 text-[13px] text-white outline-none focus:border-[#EF4444] placeholder:text-white/30"
                     placeholder={f.example}
                   />
                 </div>
@@ -343,7 +343,7 @@ const LazyPreview = memo(function LazyPreview({ page, width, height }: { page: i
 const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: TemplateDef; onApply: () => void; onPreview: () => void }) {
   return (
     <div
-      className="group relative text-left rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
+      className="group relative text-left rounded-lg overflow-hidden border border-white/10 hover:border-[#EF4444] transition-all"
       aria-label={`Template ${t.name}`}
     >
       <button className="block w-full" onClick={onPreview} aria-label={`Preview ${t.name}`}>
@@ -363,7 +363,7 @@ const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: 
       <div className="absolute inset-x-0 bottom-9 p-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-t from-black/70 to-transparent">
         <button
           onClick={onApply}
-          className="w-full h-8 rounded-lg bg-[#7630D7] hover:bg-[#8b5cf6] text-white text-[11px] font-bold transition-colors"
+          className="w-full h-8 rounded-lg bg-[#EF4444] hover:bg-[#DC2626] text-white text-[11px] font-bold transition-colors"
           aria-label={`Apply ${t.name}`}
         >
           Apply

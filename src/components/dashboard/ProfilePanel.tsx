@@ -309,14 +309,14 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
 
         {/* ── account card ── */}
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 flex items-center gap-4">
-          <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#02C0CC] to-[#7630D7] text-white text-sm font-extrabold flex items-center justify-center shrink-0">
+          <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#02C0CC] to-[#EF4444] text-white text-sm font-extrabold flex items-center justify-center shrink-0">
             {user.username.slice(0, 2).toUpperCase()}
           </div>
           <div className="min-w-0">
             <div className="text-[15px] font-semibold text-[#00C4CC] flex items-center gap-2">
               <UserRound size={14} className="shrink-0" /> @{user.username}
               {user.admin && (
-                <span className="text-[10px] font-bold uppercase tracking-wide bg-[#7630D7]/25 text-white/80 border border-[#7630D7]/40 rounded px-1.5 py-0.5">
+                <span className="text-[10px] font-bold uppercase tracking-wide bg-[#EF4444]/25 text-white/80 border border-[#EF4444]/40 rounded px-1.5 py-0.5">
                   admin
                 </span>
               )}

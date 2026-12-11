@@ -57,7 +57,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
             onKeyDown={(e) => e.key === 'Enter' && save()}
             placeholder={`Version ${versions.length + 1} — e.g. "before print"`}
             maxLength={40}
-            className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.08] border border-white/10 px-3 text-[13px] placeholder:text-white/35 outline-none focus:border-[#7630D7]"
+            className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.08] border border-white/10 px-3 text-[13px] placeholder:text-white/35 outline-none focus:border-[#EF4444]"
             aria-label="Version label"
           />
           <Button size="sm" className="btn-cv-white h-9 px-4 rounded-xl font-semibold shrink-0" onClick={save}>

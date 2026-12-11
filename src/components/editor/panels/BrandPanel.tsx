@@ -261,7 +261,7 @@ export function BrandPanel() {
             useEditorStore.getState().setBrand(merged)
             try { localStorage.setItem(BRAND_KEY, JSON.stringify(merged)) } catch { /* ignore */ }
           }}
-          className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.05] border border-white/10 text-white text-[12px] px-2 outline-none focus:border-[#7630D7] [color-scheme:dark]"
+          className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.05] border border-white/10 text-white text-[12px] px-2 outline-none focus:border-[#EF4444] [color-scheme:dark]"
           aria-label="Active brand kit"
         >
           <option value="">{activeKitId ? 'Choose a kit…' : 'My brand (unsaved)'}</option>
@@ -289,7 +289,7 @@ export function BrandPanel() {
               }
             })()
           }}
-          className="h-9 px-2.5 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-[#7630D7] hover:border-transparent text-white/80 text-[11px] font-semibold shrink-0"
+          className="h-9 px-2.5 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-[#EF4444] hover:border-transparent text-white/80 text-[11px] font-semibold shrink-0"
           aria-label="Create a new brand kit"
           title="New brand kit"
         >
@@ -350,7 +350,7 @@ export function BrandPanel() {
             </label>
             <button
               onClick={() => applyColor(c)}
-              className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#7630D7] text-white items-center justify-center hidden group-hover:flex hover:bg-[#8B5CF6] shadow-lg"
+              className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#EF4444] text-white items-center justify-center hidden group-hover:flex hover:bg-[#DC2626] shadow-lg"
               aria-label={`Apply ${c} to selection`}
               title="Apply to selection"
             >
@@ -370,7 +370,7 @@ export function BrandPanel() {
           </h4>
           <div className="space-y-1.5">
             {local.palettes!.map((pal, pi) => (
-              <div key={pi} className="group flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-1.5 hover:border-[#7630D7]/50 transition-colors">
+              <div key={pi} className="group flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-1.5 hover:border-[#EF4444]/50 transition-colors">
                 <div className="flex gap-1.5 flex-1">
                   {pal.map((c) => (
                     <button
@@ -434,7 +434,7 @@ export function BrandPanel() {
         ))}
         <button
           onClick={() => logoInputRef.current?.click()}
-          className="rounded-lg border-2 border-dashed border-white/15 hover:border-[#7630D7] aspect-square flex flex-col items-center justify-center text-white/40 hover:text-white transition-colors"
+          className="rounded-lg border-2 border-dashed border-white/15 hover:border-[#EF4444] aspect-square flex flex-col items-center justify-center text-white/40 hover:text-white transition-colors"
           aria-label="Upload logo"
         >
           <Plus size={16} />
@@ -463,7 +463,7 @@ export function BrandPanel() {
       </div>
 
       <button
-        className="w-full h-10 rounded-xl bg-gradient-to-r from-[#02C0CC] to-[#7630D7] hover:brightness-110 text-white text-[13px] font-semibold mt-3 flex items-center justify-center gap-1.5 transition-all"
+        className="w-full h-10 rounded-xl bg-gradient-to-r from-[#02C0CC] to-[#EF4444] hover:brightness-110 text-white text-[13px] font-semibold mt-3 flex items-center justify-center gap-1.5 transition-all"
         onClick={applyBrandToPage}
       >
         <Wand2 size={14} /> Apply brand style to page
@@ -493,7 +493,7 @@ function FontRow({ label, font, onChange, onApply }: { label: string; font: stri
       <select
         value={font}
         onChange={(e) => onChange(e.target.value)}
-        className="flex-1 min-w-0 h-10 rounded-xl bg-white/[0.05] border border-white/10 text-white text-[13px] px-2 outline-none focus:border-[#7630D7] [color-scheme:dark]"
+        className="flex-1 min-w-0 h-10 rounded-xl bg-white/[0.05] border border-white/10 text-white text-[13px] px-2 outline-none focus:border-[#EF4444] [color-scheme:dark]"
         aria-label={`Brand ${label} font`}
       >
         {FONTS.map((f) => (
@@ -503,7 +503,7 @@ function FontRow({ label, font, onChange, onApply }: { label: string; font: stri
         ))}
       </select>
       <button
-        className={cn('h-10 px-3 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-[#7630D7] hover:border-transparent text-white text-[12px] font-semibold flex items-center gap-1 shrink-0 transition-colors')}
+        className={cn('h-10 px-3 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-[#EF4444] hover:border-transparent text-white text-[12px] font-semibold flex items-center gap-1 shrink-0 transition-colors')}
         onClick={onApply}
         title={`Apply as ${label.toLowerCase()} font`}
       >

@@ -16,7 +16,7 @@ export function TextPanel() {
       {/* canva signature purple pill */}
       <button
         onClick={() => addText('body')}
-        className="w-full h-11 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors mt-1 shadow-lg shadow-[#7630D7]/25"
+        className="w-full h-11 rounded-full bg-[#EF4444] hover:bg-[#DC2626] text-white text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors mt-1 shadow-lg shadow-[#EF4444]/25"
         aria-label={t('Add a text box')}
       >
         <Plus size={16} /> {t('Add a text box')}
@@ -35,7 +35,7 @@ export function TextPanel() {
       <div className="space-y-2 mt-5">
         <button
           onClick={() => addText('heading')}
-          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all flex items-center gap-3"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#EF4444] hover:bg-[#EF4444]/10 transition-all flex items-center gap-3"
           aria-label={t('Add a heading')}
         >
           <Heading1 size={20} className="text-white/50" />
@@ -43,7 +43,7 @@ export function TextPanel() {
         </button>
         <button
           onClick={() => addText('subheading')}
-          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all flex items-center gap-3"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#EF4444] hover:bg-[#EF4444]/10 transition-all flex items-center gap-3"
           aria-label={t('Add a subheading')}
         >
           <Heading2 size={18} className="text-white/50" />
@@ -51,7 +51,7 @@ export function TextPanel() {
         </button>
         <button
           onClick={() => addText('body')}
-          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all flex items-center gap-3"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#EF4444] hover:bg-[#EF4444]/10 transition-all flex items-center gap-3"
           aria-label={t('Add body text')}
         >
           <TypeIcon size={16} className="text-white/50" />
@@ -81,7 +81,7 @@ export function TextPanel() {
                 y: undefined,
               })
             }}
-            className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all text-left"
+            className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#EF4444] hover:bg-[#EF4444]/10 transition-all text-left"
             aria-label={t('Add {name} font pairing', { name: style.name })}
           >
             <div
@@ -115,7 +115,7 @@ export function TextPanel() {
           </span>
           <span className="text-white/40 text-[11px]">{t('+ body font')}</span>
           <button
-            className="ml-auto h-8 px-3 rounded-lg bg-white/10 hover:bg-[#7630D7] text-[11px] font-semibold text-white transition-colors shrink-0"
+            className="ml-auto h-8 px-3 rounded-lg bg-white/10 hover:bg-[#EF4444] text-[11px] font-semibold text-white transition-colors shrink-0"
             onClick={() => {
               addTextStyled({ text: 'Brand heading sample', fontFamily: brand.headingFont, bold: true, fontSize: 64, width: 700 })
               addTextStyled({ text: 'And its matching brand body font.', fontFamily: brand.bodyFont, fontSize: 26, width: 620 })

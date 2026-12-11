@@ -47,7 +47,7 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
             onClick={() => setPack(p.id)}
             className={cn(
               'shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium border transition-colors',
-              pack === p.id ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
+              pack === p.id ? 'bg-[#EF4444] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
             )}
           >
             {p.label}
@@ -62,7 +62,7 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
             onClick={() => addIllustration(i.svg)}
             className={cn(
               'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-2.5',
-              'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
+              'hover:border-[#EF4444] hover:bg-[#EF4444]/10 transition-all'
             )}
             aria-label={`Add illustration ${i.name}`}
             title={`${i.name} · ${i.pack} pack`}

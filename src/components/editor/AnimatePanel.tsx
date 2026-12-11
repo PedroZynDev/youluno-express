@@ -127,14 +127,14 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
           <div className="space-y-4">
             {/* Magic Animate */}
             <button
-              className="w-full rounded-xl bg-gradient-to-r from-[#00C4CC] to-[#7630D7] p-[1px] cursor-pointer group"
+              className="w-full rounded-xl bg-gradient-to-r from-[#00C4CC] to-[#EF4444] p-[1px] cursor-pointer group"
               onClick={() => {
                 magicAnimateCurrentPage(speed)
                 toast({ title: 'Magic Animate applied', description: 'Every element got a fitting animation. Preview to see it play.' })
               }}
             >
               <div className="rounded-[11px] bg-[#16181D] px-3 py-3 flex items-center gap-2.5 group-hover:bg-transparent transition-colors">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#00C4CC] to-[#7630D7] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#00C4CC] to-[#EF4444] flex items-center justify-center shrink-0">
                   <Sparkles size={16} className="text-white" />
                 </div>
                 <div className="text-left">

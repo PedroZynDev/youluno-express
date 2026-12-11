@@ -296,7 +296,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
               <div
                 key={h.id}
                 onPointerDown={onHandleDown(h.id)}
-                className="absolute w-[11px] h-[11px] rounded-[3px] bg-white border-2 border-[#7630D7] shadow"
+                className="absolute w-[11px] h-[11px] rounded-[3px] bg-white border-2 border-[#EF4444] shadow"
                 style={{ ...h.style, cursor: h.cursor, touchAction: 'none' }}
                 aria-label={`Crop handle ${h.id}`}
               />
@@ -312,7 +312,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
               onClick={() => applyAspect(a.id)}
               className={cn(
                 'h-8 px-3 rounded-full text-[12px] font-semibold transition-colors',
-                aspectId === a.id ? 'bg-[#7630D7] text-white' : 'bg-white/[0.08] text-white/75 hover:bg-white/[0.14]'
+                aspectId === a.id ? 'bg-[#EF4444] text-white' : 'bg-white/[0.08] text-white/75 hover:bg-white/[0.14]'
               )}
             >
               {a.label}

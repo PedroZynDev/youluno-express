@@ -187,12 +187,12 @@ export function InstalledApps() {
           }}
           placeholder="https://example.com/plugin/manifest.json"
           aria-label="Plugin manifest URL"
-          className="flex-1 min-w-0 h-8 rounded-lg bg-white/[0.05] border border-white/10 px-2.5 text-[11px] text-white placeholder:text-white/25 focus:outline-none focus:border-[#7630D7]"
+          className="flex-1 min-w-0 h-8 rounded-lg bg-white/[0.05] border border-white/10 px-2.5 text-[11px] text-white placeholder:text-white/25 focus:outline-none focus:border-[#EF4444]"
         />
         <button
           onClick={() => void install(url)}
           disabled={installing || !url.trim()}
-          className="h-8 px-3 rounded-lg bg-[#7630D7] hover:bg-[#8B5CF6] disabled:opacity-40 text-white text-[11px] font-semibold flex items-center gap-1 shrink-0 transition-colors"
+          className="h-8 px-3 rounded-lg bg-[#EF4444] hover:bg-[#DC2626] disabled:opacity-40 text-white text-[11px] font-semibold flex items-center gap-1 shrink-0 transition-colors"
         >
           {installing ? <Loader2 size={11} className="animate-spin" /> : null}
           Install
@@ -206,7 +206,7 @@ export function InstalledApps() {
               key={b.slug}
               onClick={() => void install(bundledManifestUrl(b.slug))}
               disabled={installing}
-              className="w-full text-left rounded-xl border border-[#7630D7]/30 bg-[#7630D7]/[0.08] hover:bg-[#7630D7]/[0.16] disabled:opacity-40 p-2.5 transition-colors group"
+              className="w-full text-left rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/[0.08] hover:bg-[#EF4444]/[0.16] disabled:opacity-40 p-2.5 transition-colors group"
               aria-label={`Install ${b.name} (bundled)`}
             >
               <div className="flex items-center gap-1.5">
@@ -301,8 +301,8 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={`Permissions for ${row.name}`}>
       <div className="w-full max-w-md rounded-2xl border border-white/12 bg-[#14141A] shadow-2xl">
         <div className="flex items-start gap-3 p-4 border-b border-white/8">
-          <div className="w-9 h-9 rounded-xl bg-[#7630D7]/20 flex items-center justify-center shrink-0">
-            <ShieldCheck size={17} className="text-[#7630D7]" />
+          <div className="w-9 h-9 rounded-xl bg-[#EF4444]/20 flex items-center justify-center shrink-0">
+            <ShieldCheck size={17} className="text-[#EF4444]" />
           </div>
           <div className="flex-1 min-w-0">
             <h2 className="text-[14px] font-bold text-white">
@@ -357,7 +357,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
           </button>
           <button
             onClick={onClose}
-            className="h-9 px-4 rounded-lg bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[12px] font-semibold transition-colors"
+            className="h-9 px-4 rounded-lg bg-[#EF4444] hover:bg-[#DC2626] text-white text-[12px] font-semibold transition-colors"
           >
             Keep installed
           </button>

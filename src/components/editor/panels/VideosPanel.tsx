@@ -199,7 +199,7 @@ export function VideosPanel() {
                     onMouseEnter={() => setHovered(t.id)}
                     onMouseLeave={() => setHovered((h) => (h === t.id ? null : h))}
                     disabled={busyTile !== null}
-                    className="group relative rounded-xl overflow-hidden border border-white/10 hover:border-[#7630D7] transition-colors bg-[#0F1015] disabled:opacity-60"
+                    className="group relative rounded-xl overflow-hidden border border-white/10 hover:border-[#EF4444] transition-colors bg-[#0F1015] disabled:opacity-60"
                     style={{ aspectRatio: aspect }}
                     aria-label={`Add stock video by ${t.credit.author}`}
                     title={`${t.credit.provider} · ${t.credit.author} — ${t.credit.license}`}
@@ -240,7 +240,7 @@ export function VideosPanel() {
                     ) : null}
 
                     <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
-                      <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
+                      <span className="h-8 px-3 rounded-full bg-[#EF4444] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
                         {isBusy ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
                         {isBusy ? 'Adding…' : 'Add'}
                       </span>

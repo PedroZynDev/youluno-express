@@ -383,7 +383,7 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
           <div className="mb-2.5" data-testid="bg-remover-progress">
             <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#02C0CC] to-[#7630D7] transition-[width] duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#02C0CC] to-[#EF4444] transition-[width] duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>

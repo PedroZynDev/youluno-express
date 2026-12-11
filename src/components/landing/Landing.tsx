@@ -144,7 +144,7 @@ const BIG_FEATURES = [
     icon: Bot,
     title: 'AI that works for you',
     text: 'A design-aware assistant that fixes overlaps and balances layouts automatically, background remover, magic eraser, auto-adjust and more. Bring your own API key — or run the local on-device engines with zero setup.',
-    accent: 'from-[#7630D7] to-[#9B6BFF]',
+    accent: 'from-[#EF4444] to-[#9B6BFF]',
   },
   {
     icon: Server,

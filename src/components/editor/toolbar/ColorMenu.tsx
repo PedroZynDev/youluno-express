@@ -200,7 +200,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Colo
                           onClick={() => onGradient({ ...gradient, type: t }, true)}
                           className={cn(
                             'flex-1 h-7 rounded-lg text-[11px] font-semibold capitalize transition-colors',
-                            gradient.type === t ? 'bg-[#7630D7] text-white' : 'bg-white/[0.08] text-white/70 hover:bg-white/[0.14]'
+                            gradient.type === t ? 'bg-[#EF4444] text-white' : 'bg-white/[0.08] text-white/70 hover:bg-white/[0.14]'
                           )}
                         >
                           {t}
@@ -219,7 +219,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Colo
                           value={gradient.angle}
                           onChange={(e) => onGradient({ ...gradient, angle: Number(e.target.value) }, false)}
                           onPointerUp={() => onGradient(gradient, true)}
-                          className="flex-1 accent-[#7630D7] h-1.5"
+                          className="flex-1 accent-[#EF4444] h-1.5"
                           aria-label="Gradient angle"
                         />
                         <span className="text-[10px] text-white/70 w-8 text-right tabular-nums">{gradient.angle}°</span>

@@ -57,7 +57,7 @@ export function QRApp({ onClose }: AppPanelProps) {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="https://example.com"
-        className="w-full h-10 rounded-xl bg-white/[0.05] border border-white/10 px-3 text-[12px] text-white outline-none focus:border-[#7630D7] mb-3"
+        className="w-full h-10 rounded-xl bg-white/[0.05] border border-white/10 px-3 text-[12px] text-white outline-none focus:border-[#EF4444] mb-3"
         aria-label="QR content"
       />
       <div className="grid grid-cols-2 gap-2 mb-3">

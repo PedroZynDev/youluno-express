@@ -259,7 +259,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full rounded-2xl border-2 border-dashed border-white/15 hover:border-[#7630D7] bg-white/[0.03] hover:bg-[#7630D7]/10 transition-all py-10 flex flex-col items-center gap-3 cursor-pointer"
+              className="w-full rounded-2xl border-2 border-dashed border-white/15 hover:border-[#EF4444] bg-white/[0.03] hover:bg-[#EF4444]/10 transition-all py-10 flex flex-col items-center gap-3 cursor-pointer"
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault()
@@ -267,7 +267,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                 if (file?.type.startsWith('image/')) void analyzeFile(file)
               }}
             >
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#00C4CC] to-[#7630D7] flex items-center justify-center">
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#00C4CC] to-[#EF4444] flex items-center justify-center">
                 <Upload size={22} className="text-white" />
               </div>
               <div className="text-sm font-semibold">Upload a flat design</div>
@@ -291,7 +291,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                 onClick={() => void analyzeSelected()}
                 className="w-full rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] p-3 flex items-center gap-3 text-left cursor-pointer transition-colors"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#7630D7]/20 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#EF4444]/20 flex items-center justify-center shrink-0">
                   <MousePointer2 size={16} className="text-[#c39bff]" />
                 </div>
                 <div className="min-w-0">
@@ -434,7 +434,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
 
         {stage === 'rebuilding' && (
           <div className="py-10 flex flex-col items-center gap-4">
-            <Loader2 size={28} className="animate-spin text-[#7630D7]" />
+            <Loader2 size={28} className="animate-spin text-[#EF4444]" />
             <div className="text-sm font-semibold">Building editable layers…</div>
           </div>
         )}

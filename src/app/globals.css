@@ -121,44 +121,57 @@
   }
 }
 
-/* ── Canvix brand utilities ─────────────────────────────────── */
+/* ── Youluno Express Studio Theme ───────────────────────────── */
 
 :root {
-  /* core brand */
-  --cv-teal: #02c0cc;
-  --cv-violet: #7630d7;          /* CTA purple — real rgb(118,48,215) from canva.com */
-  --cv-violet-hover: #8b5cf6;
-  --cv-violet-press: #6529c0;
-  --cv-magenta: #ff5c8a;
+  /* core brand — Youluno Crimson + Obsidian */
+  --cv-teal: #ef4444;
+  --cv-violet: #ef4444;
+  --cv-violet-hover: #f87171;
+  --cv-violet-press: #dc2626;
+  --cv-magenta: #f97316;
 
-  /* dark chrome */
-  --cv-app: #1f142e;             /* home app bg — real rgb(31,20,46) */
-  --cv-rail: #1c1229;            /* home left rail */
-  --cv-rail-editor: #1d1f26;     /* editor left rail */
-  --cv-rail-active: #2a2c35;
-  --cv-surface: #16171d;         /* cards / chips / icon buttons — real rgb(22,23,29) */
-  --cv-surface-2: #232530;
-  --cv-panel: #16181d;           /* editor side panel */
-  --cv-panel-header: #101218;
-  --cv-workspace: #0f1015;       /* editor canvas workspace */
-  --cv-ink: #0f1015;
+  /* dark chrome — matching Youluno native obsidian */
+  --cv-app: #09090b;
+  --cv-rail: #0c0c0f;
+  --cv-rail-editor: #0e0e12;
+  --cv-rail-active: #1a1a21;
+  --cv-surface: #121217;
+  --cv-surface-2: #18181f;
+  --cv-panel: #111116;
+  --cv-panel-header: #0c0c10;
+  --cv-workspace: #09090b;
+  --cv-ink: #09090b;
 
   /* text */
-  --cv-text: rgba(255, 255, 255, 0.9);
-  --cv-text-2: rgba(255, 255, 255, 0.7);
-  --cv-text-3: rgba(255, 255, 255, 0.55);
-  --cv-border: rgba(255, 255, 255, 0.09);
+  --cv-text: rgba(255, 255, 255, 0.92);
+  --cv-text-2: rgba(255, 255, 255, 0.72);
+  --cv-text-3: rgba(255, 255, 255, 0.5);
+  --cv-border: rgba(255, 255, 255, 0.08);
 
-  /* v0.3 interaction tokens — measured on canva.com 2026-09-03 */
-  --cv-selection: #7630d7;      /* element selection border — real rgb(118,48,215) */
-  --cv-guide: #9954ff;          /* alignment guide lines — real rgb(153,84,255) */
-  --cv-menu: #121319;           /* context menu / dropdown surface */
-  --cv-menu-item: #1a1b22;      /* menu item hover */
-  --cv-slider-fill: #7630d7;    /* popover slider fill */
+  /* interaction tokens */
+  --cv-selection: #ef4444;
+  --cv-guide: #f87171;
+  --cv-menu: #111116;
+  --cv-menu-item: #18181f;
+  --cv-slider-fill: #ef4444;
 
-  /* gradients */
-  --cv-grad-bar: linear-gradient(95deg, #0aa8c8 0%, #5b2bd9 26%, #7c3aed 54%, #a855f7 80%, #c86bd9 100%);
-  --cv-grad-brand: linear-gradient(120deg, #02c0cc 0%, #7630d7 55%, #ff5c8a 100%);
+  /* gradients — sleek Youluno dark studio */
+  --cv-grad-bar: linear-gradient(95deg, #0e0e12 0%, #141419 60%, #1d1012 100%);
+  --cv-grad-brand: linear-gradient(120deg, #ef4444 0%, #f97316 100%);
+}
+
+/* Hide visible native scrollbars while preserving smooth wheel/touch scroll */
+html, body {
+  background: #09090b;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* ── v0.3 shared component classes ─────────────────────────── */
@@ -361,9 +374,9 @@
   to { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
 
-/* focus-visible ring for a11y (subtle canva-style) */
+/* focus-visible ring for a11y */
 :where(button, a, input, select, [tabindex]):focus-visible {
-  outline: 2px solid rgba(118, 48, 215, 0.85);
+  outline: 2px solid rgba(239, 68, 68, 0.75);
   outline-offset: 2px;
 }
 
@@ -376,7 +389,7 @@
 }
 
 .bg-brand-gradient-soft {
-  background: linear-gradient(120deg, rgba(2, 192, 204, 0.14), rgba(118, 48, 215, 0.14), rgba(255, 92, 138, 0.14));
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(239, 68, 68, 0.04));
 }
 
 .text-brand-gradient {
@@ -386,12 +399,13 @@
   color: transparent;
 }
 
-/* editor topbar — the signature canva cyan→purple gradient */
+/* editor topbar — Youluno Studio dark obsidian */
 .cv-topbar-gradient {
   background: var(--cv-grad-bar);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-/* primary purple button — canva real CTA style: 14px/600, radius 12 */
+/* primary button — Youluno crimson */
 .btn-cv {
   background: var(--cv-violet);
   color: #fff;
@@ -407,7 +421,7 @@
   transform: translateY(1px);
 }
 
-/* white pill button (canva "Share") */
+/* white pill button */
 .btn-cv-white {
   background: rgba(255, 255, 255, 0.92);
   color: var(--cv-ink);
@@ -425,12 +439,12 @@
   border-radius: 12px;
 }
 .btn-cv-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   color: #fff;
 }
 
 .btn-brand-gradient {
-  background: linear-gradient(120deg, #02c0cc 0%, #7630d7 100%);
+  background: linear-gradient(120deg, #ef4444 0%, #dc2626 100%);
   color: #fff;
   transition: filter 0.15s ease, transform 0.1s ease;
 }
@@ -441,32 +455,17 @@
   transform: translateY(1px);
 }
 
-/* thin scrollbars (dark chrome everywhere now) */
-.cv-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #3a3b45 transparent;
-}
-.cv-scroll::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-.cv-scroll::-webkit-scrollbar-thumb {
-  background: #3a3b45;
-  border-radius: 999px;
-}
-.cv-scroll::-webkit-scrollbar-thumb:hover {
-  background: #4a4b58;
-}
+/* hidden scrollbars for clean embedded Youluno experience */
+.cv-scroll,
 .cv-scroll-dark {
-  scrollbar-width: thin;
-  scrollbar-color: #3a3b45 transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+.cv-scroll::-webkit-scrollbar,
 .cv-scroll-dark::-webkit-scrollbar {
-  width: 8px;
-}
-.cv-scroll-dark::-webkit-scrollbar-thumb {
-  background: #3a3b45;
-  border-radius: 999px;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* v0.11.3: single-row swipeable strips (Elements category tabs, Photos/Templates

@@ -577,7 +577,7 @@ export default function Editor() {
 
       {/* save indicator (mobile) */}
       {isMobile && saving && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 text-xs bg-[#7630D7] text-white px-3 py-1 rounded-full">
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 text-xs bg-[#EF4444] text-white px-3 py-1 rounded-full">
           Saving…
         </div>
       )}

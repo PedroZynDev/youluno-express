@@ -155,7 +155,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
                   className={cn(
                     'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 border text-left transition-colors',
                     active
-                      ? 'bg-[#7630D7] border-transparent'
+                      ? 'bg-[#EF4444] border-transparent'
                       : 'bg-white/5 border-white/10 hover:bg-white/10'
                   )}
                 >

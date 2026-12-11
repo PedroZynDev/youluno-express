@@ -37,7 +37,7 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
   const strongFill = state0.pages[state0.currentPage]?.elements.find(
     (e) => typeof (e as { fill?: string }).fill === 'string' && !['#FFFFFF', '#ffffff', '#00000000', 'transparent'].includes((e as { fill: string }).fill)
   ) as { fill?: string } | undefined
-  const [accent, setAccent] = useState(/^#[0-9a-fA-F]{6}$/.test(strongFill?.fill ?? '') ? (strongFill?.fill as string) : '#7630D7')
+  const [accent, setAccent] = useState(/^#[0-9a-fA-F]{6}$/.test(strongFill?.fill ?? '') ? (strongFill?.fill as string) : '#EF4444')
 
   const save = async () => {
     const state = useEditorStore.getState()
@@ -104,7 +104,7 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
                   onClick={() => setCategory(c.id)}
                   className={cn(
                     'rounded-full px-3 py-1 text-xs font-medium border transition-colors',
-                    category === c.id ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:text-white'
+                    category === c.id ? 'bg-[#EF4444] text-white border-transparent' : 'border-white/12 text-white/60 hover:text-white'
                   )}
                 >
                   {c.label}
