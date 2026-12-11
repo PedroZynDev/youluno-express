@@ -3,6 +3,7 @@ import {
   createTextElement,
   createLineElement,
   createStickerElement,
+  createImageElement,
   type PageData,
 } from '../types'
 import { GRAPHICS } from '../editor-utils'
@@ -34,6 +35,18 @@ export const ln = (o: Record<string, unknown>) =>
   createLineElement(o as Parameters<typeof createLineElement>[0])
 export const st = (char: string, o: Record<string, unknown>) =>
   createStickerElement(char, o as Parameters<typeof createStickerElement>[1])
+export const im = (
+  src: string,
+  naturalWidth: number,
+  naturalHeight: number,
+  o: Record<string, unknown> = {}
+) =>
+  createImageElement(
+    src,
+    naturalWidth,
+    naturalHeight,
+    o as Parameters<typeof createImageElement>[3]
+  )
 export const gr = (graphicId: string, o: Record<string, unknown>) =>
   createShapeElement('path', {
     pathData: GRAPHICS.find((g) => g.id === graphicId)?.path ?? GRAPHICS[0].path,
