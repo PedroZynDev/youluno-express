@@ -148,7 +148,7 @@ const CATEGORY_ICONS: Record<string, typeof Presentation> = {
   thumbnail: Video,
 }
 
-const PRESET_ICONS = [Instagram, Instagram, Presentation, Printer, BadgeCheck, Video, Square, FileImage]
+const PRESET_ICONS = [Video, Monitor, Presentation, LayoutTemplate, FileImage, Video, Monitor, FileImage]
 
 /** v0.26 performance: render children only once the placeholder scrolls
  *  near the viewport. The home page mounts ~370 template cards, each a
@@ -268,8 +268,8 @@ export function Dashboard() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<string>('all')
   const [customOpen, setCustomOpen] = useState(false)
-  const [customW, setCustomW] = useState('1080')
-  const [customH, setCustomH] = useState('1080')
+  const [customW, setCustomW] = useState('1280')
+  const [customH, setCustomH] = useState('720')
   const [creating, setCreating] = useState(false)
   // v0.17 (Wave 2): “More sizes” browser state
   const [sizesOpen, setSizesOpen] = useState(false)
@@ -449,6 +449,44 @@ export function Dashboard() {
       toast({ title: 'Could not open design', variant: 'destructive' })
     }
   }
+
+  // Deep-link direto do Hub Unificado do Youluno (?template=slug ou ?new=1280x720&name=...)
+  const autoLaunchedRef = useRef(false)
+  useEffect(() => {
+    if (autoLaunchedRef.current || typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const tplSlug = params.get('template')
+    const newSize = params.get('new')
+    if (tplSlug) {
+      const found = TEMPLATES.find((t) => t.slug === tplSlug)
+      if (found) {
+        autoLaunchedRef.current = true
+        void startFromTemplate({
+          id: found.slug,
+          slug: found.slug,
+          name: found.name,
+          category: found.category,
+          width: found.width,
+          height: found.height,
+          accent: found.accent,
+          pages: found.pages,
+          ...(found.fields ? { fields: found.fields } : {}),
+        })
+      }
+      return
+    }
+    if (newSize) {
+      const m = newSize.match(/^(\d+)x(\d+)$/i)
+      if (m) {
+        autoLaunchedRef.current = true
+        const w = Math.max(320, Math.min(4096, Number(m[1])))
+        const h = Math.max(180, Math.min(4096, Number(m[2])))
+        const name = params.get('name') || `Thumbnail YouTube ${w}×${h}`
+        void startBlank(w, h, name)
+      }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const doDuplicate = async (d: DesignMeta) => {
     try {
