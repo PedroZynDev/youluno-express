@@ -85,7 +85,7 @@ export function PresenceAvatars() {
             )}
           </button>
         </PopoverTrigger>
-        <PopoverContent align="end" className="w-64 rounded-2xl bg-[#16181D] border-white/10 text-white p-3">
+        <PopoverContent align="end" className="w-64 rounded-2xl bg-[#111116] border-white/10 text-white p-3">
           <div className="text-xs font-semibold text-white/60 mb-2">In this design</div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5 rounded-lg bg-white/[0.06] p-2">

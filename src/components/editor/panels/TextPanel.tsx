@@ -28,7 +28,7 @@ export function TextPanel() {
           onClick={() => addTextStyled({ text: 'Draft magic copy with Canvix AI…', fontSize: 28, fontFamily: 'Poppins', width: 640 })}
           aria-label={t('Magic Write')}
         >
-          <Sparkles size={13} className="text-[#02C0CC]" /> {t('Magic Write')}
+          <Sparkles size={13} className="text-[#EF4444]" /> {t('Magic Write')}
         </button>
       </div>
 

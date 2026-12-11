@@ -50,7 +50,7 @@ export function MobilePropsSheet({ children }: { children: ReactNode }) {
 
   return (
     <section
-      className="fixed inset-x-0 bottom-14 z-40 flex max-h-[46vh] flex-col rounded-t-3xl border-t border-white/[0.09] bg-[#16181D] shadow-2xl shadow-black/50"
+      className="fixed inset-x-0 bottom-14 z-40 flex max-h-[46vh] flex-col rounded-t-3xl border-t border-white/[0.09] bg-[#111116] shadow-2xl shadow-black/50"
       aria-label="Element properties"
       data-testid="mobile-props-sheet"
     >

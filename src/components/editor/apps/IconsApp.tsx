@@ -167,7 +167,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           )}
           {!offlineIcons.length && (
             <p className="text-center text-[12px] text-white/40 py-6">
-              No icons match “{query}” — try the <button className="text-[#02C0CC] underline" onClick={() => switchSource('online')}>online search</button>
+              No icons match “{query}” — try the <button className="text-[#EF4444] underline" onClick={() => switchSource('online')}>online search</button>
             </p>
           )}
         </>

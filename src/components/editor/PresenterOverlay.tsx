@@ -89,7 +89,7 @@ function PresenterOverlayInner() {
       {/* top bar */}
       <div className="h-12 flex items-center justify-between px-3 shrink-0 border-b border-white/10">
         <div className="flex items-center gap-2 text-sm font-semibold text-white/90 px-2">
-          <NotebookPen size={15} className="text-[#02C0CC]" />
+          <NotebookPen size={15} className="text-[#EF4444]" />
           Presenter
           <span className="text-white/50 font-normal">
             — page {safeIndex + 1} of {pages.length}
@@ -107,7 +107,7 @@ function PresenterOverlayInner() {
           <Button
             variant="ghost"
             size="icon"
-            className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', notesOpen && 'bg-white/15 text-[#02C0CC]')}
+            className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', notesOpen && 'bg-white/15 text-[#EF4444]')}
             onClick={() => setNotesOpen((v) => !v)}
             aria-label="Toggle notes"
             title="Notes (N)"

@@ -114,7 +114,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
             File <ChevronDown size={12} className="opacity-70" />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-56 bg-[#16181D] border-white/10 text-white">
+        <DropdownMenuContent align="start" className="w-56 bg-[#111116] border-white/10 text-white">
           <DropdownMenuItem className="gap-2" onClick={goDashboard}>
             <Home size={15} /> Home
           </DropdownMenuItem>
@@ -177,7 +177,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
             {mode === 'viewing' ? 'Viewing' : mode === 'draw' ? 'Draw' : 'Editing'} <ChevronDown size={12} className="opacity-70" />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-44 bg-[#16181D] border-white/10 text-white">
+        <DropdownMenuContent align="start" className="w-44 bg-[#111116] border-white/10 text-white">
           <DropdownMenuItem className="gap-2" onClick={() => { setEditingMode('editing'); setTool('select') }}>
             <MousePointer2 size={15} /> Editing — select & edit
           </DropdownMenuItem>
@@ -226,7 +226,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           )}
         </Button>
         <button className={cn(item, 'hidden sm:flex')} onClick={toggleAnimate} aria-label="Animate">
-          <Zap size={13} className={cn(animateOpen && 'text-[#02C0CC]')} /> Animate
+          <Zap size={13} className={cn(animateOpen && 'text-[#EF4444]')} /> Animate
         </button>
         <button className={cn(item, 'hidden sm:flex')} onClick={() => setPreviewOpen(true)} aria-label="Preview design">
           <Play size={14} /> Preview

@@ -100,7 +100,7 @@ export function TemplatesPanel() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
+    <div className="flex flex-col h-full bg-[#111116] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm">Templates</h3>
@@ -166,7 +166,7 @@ export function TemplatesPanel() {
                           <LazyPreview page={u.pages[0]} width={u.width} height={u.height} />
                         </div>
                       </button>
-                      <div className="px-2 py-1.5 text-[11px] font-medium truncate bg-[#16181D] text-white/80 flex items-center justify-between">
+                      <div className="px-2 py-1.5 text-[11px] font-medium truncate bg-[#111116] text-white/80 flex items-center justify-between">
                         <span className="truncate">{u.name}</span>
                         <button
                           onClick={() => void deleteUserTemplate(u.id)}
@@ -225,7 +225,7 @@ export function TemplatesPanel() {
       {fillTarget && fillTarget.fields && (
         <>
           <div className="fixed inset-0 z-[75] bg-black/60 backdrop-blur-[2px]" onClick={() => setFillTarget(null)} />
-          <div className="fixed z-[76] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(440px,92vw)] max-h-[86vh] overflow-y-auto cv-scroll rounded-2xl bg-[#16181D] border border-white/12 shadow-2xl p-4">
+          <div className="fixed z-[76] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(440px,92vw)] max-h-[86vh] overflow-y-auto cv-scroll rounded-2xl bg-[#111116] border border-white/12 shadow-2xl p-4">
             <div className="flex items-center justify-between mb-1">
               <span className="text-sm font-bold text-white truncate">{fillTarget.name}</span>
               <button className="text-white/60 hover:text-white" onClick={() => setFillTarget(null)} aria-label="Close fill dialog">
@@ -262,7 +262,7 @@ export function TemplatesPanel() {
       {preview && (
         <>
           <div className="fixed inset-0 z-[75] bg-black/60 backdrop-blur-[2px]" onClick={() => setPreview(null)} />
-          <div className="fixed z-[76] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(520px,92vw)] rounded-2xl bg-[#16181D] border border-white/12 shadow-2xl p-4">
+          <div className="fixed z-[76] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(520px,92vw)] rounded-2xl bg-[#111116] border border-white/12 shadow-2xl p-4">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-white truncate">{preview.name}</span>
@@ -272,7 +272,7 @@ export function TemplatesPanel() {
                   </span>
                 )}
                 {preview.fields?.length ? (
-                  <span className="flex items-center gap-1 text-[10px] font-bold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0">
+                  <span className="flex items-center gap-1 text-[10px] font-bold text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/25 rounded-full px-2 py-0.5 shrink-0">
                     <Braces size={10} /> {preview.fields.length} fields
                   </span>
                 ) : null}
@@ -357,7 +357,7 @@ const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: 
           <Gem size={9} /> PREMIUM
         </span>
       )}
-      <div className="px-2 py-1.5 text-[11px] font-medium truncate bg-[#16181D] text-white/80 flex items-center justify-between">
+      <div className="px-2 py-1.5 text-[11px] font-medium truncate bg-[#111116] text-white/80 flex items-center justify-between">
         <span className="truncate">{t.name}</span>
       </div>
       <div className="absolute inset-x-0 bottom-9 p-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-t from-black/70 to-transparent">

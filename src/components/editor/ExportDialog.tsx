@@ -540,7 +540,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       {engine.reason.includes('page audio') ? (
                         <> — renders the page audio</>
                       ) : videoFormat.extension === 'webm' ? (
-                        <> — this browser can’t encode MP4, so Canvix produces WebM (plays everywhere)</>
+                        <> — this browser can’t encode MP4, então o Youluno Express gera WebM (plays everywhere)</>
                       ) : null}
                       {' '}· rendered locally (no upload)
                     </>

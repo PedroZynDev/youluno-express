@@ -191,14 +191,14 @@ export function UploadsPanel() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
+    <div className="flex flex-col h-full bg-[#111116] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <h3 className="font-bold text-sm">Uploads</h3>
         <p className="text-xs text-white/50 mt-0.5">
           {hasImageSelected ? 'Click a file to replace the selected image.' : 'Your files follow your account.'}
         </p>
         {hasImageSelected && (
-          <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2.5 py-1">
+          <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/25 rounded-full px-2.5 py-1">
             <Replace size={11} /> Replace mode
           </div>
         )}
@@ -247,7 +247,7 @@ export function UploadsPanel() {
                 {u.failed ? (
                   <Film size={16} className="text-red-400 shrink-0" />
                 ) : (
-                  <Loader2 size={16} className="text-[#02C0CC] shrink-0 animate-spin" />
+                  <Loader2 size={16} className="text-[#EF4444] shrink-0 animate-spin" />
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
@@ -258,7 +258,7 @@ export function UploadsPanel() {
                   {!u.failed && (
                     <div className="mt-1.5 h-1 rounded-full bg-white/10 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#02C0CC] transition-all"
+                        className="h-full rounded-full bg-[#EF4444] transition-all"
                         style={{ width: `${Math.round(Math.max(0.04, u.ratio) * 100)}%` }}
                       />
                     </div>
@@ -301,7 +301,7 @@ export function UploadsPanel() {
                           if (e.key === 'Enter') void commitRename()
                           if (e.key === 'Escape') setRenaming(null)
                         }}
-                        className="w-full rounded-lg border border-[#02C0CC]/60 bg-[#0F1015] px-2 py-1.5 text-xs text-white outline-none"
+                        className="w-full rounded-lg border border-[#EF4444]/60 bg-[#0F1015] px-2 py-1.5 text-xs text-white outline-none"
                         aria-label="Rename file"
                       />
                     ) : (
@@ -310,7 +310,7 @@ export function UploadsPanel() {
                         className={cn(
                           'w-full rounded-lg overflow-hidden border transition-all aspect-square bg-[#0F1015]',
                           hasImageSelected
-                            ? 'border-[#02C0CC]/60 hover:border-[#02C0CC]'
+                            ? 'border-[#EF4444]/60 hover:border-[#EF4444]'
                             : 'border-white/10 hover:border-[#EF4444]'
                         )}
                         title={item.name ?? undefined}

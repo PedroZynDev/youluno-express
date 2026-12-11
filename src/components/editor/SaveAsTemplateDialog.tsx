@@ -73,10 +73,10 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
   }
 
   return (
-      <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
+      <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#111116] border-white/10 text-white">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <BookMarked size={16} className="text-[#02C0CC]" /> Save as template
+            <BookMarked size={16} className="text-[#EF4444]" /> Save as template
           </DialogTitle>
           <DialogDescription className="text-white/55">
             Your design becomes a private starter template — reuse it anytime from the Templates panel.

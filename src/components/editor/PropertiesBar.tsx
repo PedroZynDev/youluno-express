@@ -95,7 +95,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
         isSheet
           ? 'cv-sheet-tools flex min-w-0 flex-wrap items-center gap-1 content-start px-1.5 py-1.5'
           : 'flex items-center gap-0.5 min-w-0 overflow-x-auto cv-scroll-dark',
-        isSheet ? '' : isTopbar ? 'h-14 items-center px-1' : 'h-14 items-center px-2 bg-[#16181D] border-t border-white/[0.09]'
+        isSheet ? '' : isTopbar ? 'h-14 items-center px-1' : 'h-14 items-center px-2 bg-[#111116] border-t border-white/[0.09]'
       )}
       aria-label="Selected element common controls"
       data-testid="ctx-toolbar"
@@ -479,7 +479,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               href={image.credit.url || undefined}
               target="_blank"
               rel="noreferrer"
-              className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
+              className="text-[11px] font-semibold text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${image.credit.license}${image.credit.url ? ` — ${image.credit.url}` : ''}`}
               aria-label={`Stock photo by ${image.credit.author} on ${image.credit.provider}`}
             >
@@ -560,7 +560,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             trim={undefined}
           />
           {audio.bpm ? (
-            <span className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 tabular-nums" title="Detected tempo (Beat Sync grid)">
+            <span className="text-[11px] font-semibold text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/25 rounded-full px-2 py-0.5 shrink-0 tabular-nums" title="Detected tempo (Beat Sync grid)">
               {Math.round(audio.bpm)} BPM
             </span>
           ) : null}
@@ -571,7 +571,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               href={audio.credit.url || undefined}
               target="_blank"
               rel="noreferrer"
-              className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
+              className="text-[11px] font-semibold text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${audio.credit.license}${audio.credit.url ? ` — ${audio.credit.url}` : ''}`}
               aria-label={`Audio by ${audio.credit.author} on ${audio.credit.provider}`}
             >
@@ -604,7 +604,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               href={video.credit.url || undefined}
               target="_blank"
               rel="noreferrer"
-              className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
+              className="text-[11px] font-semibold text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${video.credit.license}${video.credit.url ? ` — ${video.credit.url}` : ''}`}
               aria-label={`Stock video by ${video.credit.author} on ${video.credit.provider}`}
             >
@@ -996,7 +996,7 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
             aria-label={MASK_SHAPE_LABELS[m]}
             className={cn(
               'h-[38px] rounded-lg border flex items-center justify-center p-1 transition-colors',
-              current === m ? 'border-[#02C0CC] bg-[#02C0CC]/10' : 'border-white/10 hover:border-white/30'
+              current === m ? 'border-[#EF4444] bg-[#EF4444]/10' : 'border-white/10 hover:border-white/30'
             )}
           >
             <MaskThumb shape={m} sides={el.maskSides} innerRatio={el.maskInnerRatio} active={current === m} />

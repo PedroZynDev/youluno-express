@@ -59,7 +59,7 @@ export function ProjectsPanel() {
               onClick={() => open(d)}
               className={cn(
                 'group text-left rounded-xl overflow-hidden border transition-colors hover:border-[#EF4444]',
-                d.id === designId ? 'border-[#02C0CC]' : 'border-white/10'
+                d.id === designId ? 'border-[#EF4444]' : 'border-white/10'
               )}
               aria-label={`Open design ${d.name}`}
             >
@@ -73,10 +73,10 @@ export function ProjectsPanel() {
                   </div>
                 )}
                 {d.id === designId && (
-                  <span className="absolute top-1.5 left-1.5 text-[9px] font-bold bg-[#02C0CC] text-black px-1.5 py-0.5 rounded-md uppercase">Open</span>
+                  <span className="absolute top-1.5 left-1.5 text-[9px] font-bold bg-[#EF4444] text-black px-1.5 py-0.5 rounded-md uppercase">Open</span>
                 )}
               </div>
-              <div className="px-2 py-1.5 bg-[#16181D]">
+              <div className="px-2 py-1.5 bg-[#111116]">
                 <div className="text-[11px] font-semibold truncate text-white/90">{d.name}</div>
                 <div className="text-[9px] text-white/40 flex items-center gap-1">
                   <Clock size={9} /> {new Date(d.updatedAt).toLocaleDateString()}

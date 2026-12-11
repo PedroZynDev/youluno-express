@@ -161,7 +161,7 @@ export function PluginRuntime({ install, onClose }: { install: PluginInstallView
       <div className="relative flex-1 min-h-0 rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden">
         {!ready && !failed && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#0F0F13]">
-            <Loader2 size={18} className="text-[#02C0CC] animate-spin" />
+            <Loader2 size={18} className="text-[#EF4444] animate-spin" />
             <p className="text-[11px] text-white/45">Starting {install.name} in its sandbox…</p>
           </div>
         )}

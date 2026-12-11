@@ -42,7 +42,7 @@ export function ShareDialog({ open, onOpenChange }: { open: boolean; onOpenChang
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-md">
+      <DialogContent className="rounded-[28px] bg-[#111116] border-white/10 text-white sm:max-w-md">
         <ShareBody designName={designName} link={link} copied={copied} onCopy={() => void copy()} />
       </DialogContent>
     </Dialog>
@@ -90,7 +90,7 @@ function ShareBody({ designName, link, copied, onCopy }: {
             is handed out — this is the contract the server actually enforces */}
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 space-y-2">
           <div className="text-xs font-semibold text-white/75 flex items-center gap-1.5">
-            <Info size={13} className="text-[#02C0CC] shrink-0" /> Who can open this link
+            <Info size={13} className="text-[#EF4444] shrink-0" /> Who can open this link
           </div>
           <ul className="text-[11px] leading-relaxed text-white/55 space-y-1.5 list-none">
             <li className="flex gap-2">

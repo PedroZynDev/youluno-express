@@ -34,7 +34,7 @@ const MIN_CROP = 16
 export function CropDialog({ element, open, onOpenChange }: { element: ImageElement; open: boolean; onOpenChange: (o: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-2xl">
+      <DialogContent className="rounded-[28px] bg-[#111116] border-white/10 text-white sm:max-w-2xl">
         {/* keyed inner: every dialog open / image switch starts from a full frame */}
         {open && <CropDialogInner key={element.id} element={element} onClose={() => onOpenChange(false)} />}
       </DialogContent>
@@ -249,7 +249,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
     <div className="flex flex-col items-center gap-3">
       <DialogHeader className="text-left w-full">
         <DialogTitle className="flex items-center gap-2">
-          <Crop size={18} className="text-[#02C0CC]" /> Crop image
+          <Crop size={18} className="text-[#EF4444]" /> Crop image
         </DialogTitle>
         <DialogDescription className="text-white/55">
           Drag the handles, or draw a brand-new area anywhere outside the current one — aspect presets lock the shape.

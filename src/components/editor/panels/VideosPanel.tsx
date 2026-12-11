@@ -165,7 +165,7 @@ export function VideosPanel() {
       {showResults ? (
         <div className="mb-2">
           <div className="flex items-center gap-1.5 mb-2">
-            <Clapperboard size={12} className="text-[#02C0CC]" />
+            <Clapperboard size={12} className="text-[#EF4444]" />
             <span className="text-[10.5px] font-bold text-white/55 uppercase tracking-wide">
               Stock videos {results ? `(${results.length})` : ''}
             </span>

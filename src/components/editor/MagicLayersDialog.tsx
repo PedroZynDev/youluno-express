@@ -226,10 +226,10 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="rounded-[28px] sm:max-w-2xl bg-[#16181D] border-white/10 text-white max-h-[88vh] overflow-y-auto">
+      <DialogContent className="rounded-[28px] sm:max-w-2xl bg-[#111116] border-white/10 text-white max-h-[88vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-            <Wand2 size={18} className="text-[#02C0CC]" /> Magic Layers
+            <Wand2 size={18} className="text-[#EF4444]" /> Magic Layers
           </DialogTitle>
           <DialogDescription className="text-white/60">
             Turn a flat design image into an editable layout — text, images and shapes become real layers you can move, restyle and edit.
@@ -305,12 +305,12 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
 
             <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-xs text-white/55 space-y-1.5">
               <div className="font-semibold text-white/75 flex items-center gap-1.5">
-                <Sparkles size={12} className="text-[#02C0CC]" /> How it works
+                <Sparkles size={12} className="text-[#EF4444]" /> How it works
               </div>
               <p>
                 A vision model detects text, photos, shapes and the background, then Canvix rebuilds each region as a
                 <strong className="text-white/80"> native editable element</strong>. Exact fonts can&apos;t be recovered —
-                the closest family from the Canvix library is used. Uncertain regions are flagged so you can review them.
+                the closest family da biblioteca Youluno is used. Uncertain regions are flagged so you can review them.
               </p>
             </div>
           </div>
@@ -323,7 +323,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                
               <img src={imageUrl} alt="Design being analyzed" className="max-h-44 rounded-xl border border-white/10 object-contain" />
             )}
-            <Loader2 size={28} className="animate-spin text-[#02C0CC]" />
+            <Loader2 size={28} className="animate-spin text-[#EF4444]" />
             <div className="text-sm font-semibold">Detecting layers…</div>
             <div className="text-xs text-white/50">Reading text, photos, shapes and the background.</div>
           </div>
@@ -359,7 +359,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                           ? 'border-white/20 opacity-25'
                           : low
                             ? 'border-amber-400'
-                            : 'border-[#02C0CC]'
+                            : 'border-[#EF4444]'
                       )}
                       style={{
                         left: `${r.bounds.x * 100}%`,
@@ -421,7 +421,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                   onClick={() => setInsertMode(m.id)}
                   className={cn(
                     'rounded-xl border-2 p-2.5 text-left transition-all cursor-pointer',
-                    insertMode === m.id ? 'border-[#02C0CC] bg-[#02C0CC]/10' : 'border-white/10 hover:border-white/25'
+                    insertMode === m.id ? 'border-[#EF4444] bg-[#EF4444]/10' : 'border-white/10 hover:border-white/25'
                   )}
                 >
                   <div className="text-[13px] font-semibold">{m.label}</div>
@@ -506,14 +506,14 @@ function RegionRow({ region, discarded, onToggle }: { region: MagicRegion; disca
           <span
             className={cn(
               'px-1 rounded font-semibold',
-              low ? 'bg-amber-400/20 text-amber-300' : 'bg-[#02C0CC]/15 text-[#02C0CC]'
+              low ? 'bg-amber-400/20 text-amber-300' : 'bg-[#EF4444]/15 text-[#EF4444]'
             )}
           >
             {(region.confidence * 100).toFixed(0)}%
           </span>
         </div>
       </div>
-      {discarded ? <EyeOff size={13} className="text-white/30 shrink-0" /> : <Check size={13} className="text-[#02C0CC] shrink-0" />}
+      {discarded ? <EyeOff size={13} className="text-white/30 shrink-0" /> : <Check size={13} className="text-[#EF4444] shrink-0" />}
     </button>
   )
 }

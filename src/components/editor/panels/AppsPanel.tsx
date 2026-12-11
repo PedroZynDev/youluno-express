@@ -35,7 +35,7 @@ export function AppsPanel() {
                   href="https://github.com/mir-ashiq/canvix"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#02C0CC] hover:underline"
+                  className="text-[#EF4444] hover:underline"
                 >
                   build your own
                 </a>{' '}

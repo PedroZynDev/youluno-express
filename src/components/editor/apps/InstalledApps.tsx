@@ -27,7 +27,7 @@ const PluginRuntime = dynamic(() => import('./PluginRuntime').then((m) => m.Plug
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center h-64">
-      <Loader2 size={18} className="text-[#02C0CC] animate-spin" />
+      <Loader2 size={18} className="text-[#EF4444] animate-spin" />
     </div>
   ),
 })
@@ -173,7 +173,7 @@ export function InstalledApps() {
   return (
     <section className="mt-4" aria-label="Installed plugin apps">
       <div className="flex items-center gap-1.5 mb-2">
-        <Puzzle size={12} className="text-[#02C0CC]" />
+        <Puzzle size={12} className="text-[#EF4444]" />
         <span className="text-[11px] font-bold uppercase tracking-wider text-white/50">Installed</span>
         <span className="text-[10px] text-white/30">({installs.length})</span>
       </div>
@@ -210,8 +210,8 @@ export function InstalledApps() {
               aria-label={`Install ${b.name} (bundled)`}
             >
               <div className="flex items-center gap-1.5">
-                <Plus size={11} className="text-[#02C0CC] shrink-0" />
-                <span className="text-[12px] font-semibold text-white group-hover:text-[#02C0CC] transition-colors">
+                <Plus size={11} className="text-[#EF4444] shrink-0" />
+                <span className="text-[12px] font-semibold text-white group-hover:text-[#EF4444] transition-colors">
                   {b.name}
                 </span>
                 <span className="text-[9px] font-mono text-white/30 shrink-0">bundled</span>
@@ -245,7 +245,7 @@ export function InstalledApps() {
                   aria-label={`Open ${row.name}`}
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[12px] font-semibold text-white truncate group-hover:text-[#02C0CC] transition-colors">
+                    <span className="text-[12px] font-semibold text-white truncate group-hover:text-[#EF4444] transition-colors">
                       {row.name}
                     </span>
                     <span className="text-[9px] font-mono text-white/30 shrink-0">v{row.version}</span>
@@ -325,7 +325,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
           <ul className="space-y-2">
             {row.permissions.map((p) => (
               <li key={p.permission} className="flex gap-2.5 rounded-xl bg-white/[0.04] border border-white/8 p-2.5">
-                <span className="text-[10px] font-mono text-[#02C0CC] bg-[#02C0CC]/10 rounded px-1.5 py-0.5 h-fit shrink-0">
+                <span className="text-[10px] font-mono text-[#EF4444] bg-[#EF4444]/10 rounded px-1.5 py-0.5 h-fit shrink-0">
                   {p.permission}
                 </span>
                 <span className="text-[11px] text-white/70 leading-relaxed">{p.description}</span>

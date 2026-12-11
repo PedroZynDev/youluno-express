@@ -463,7 +463,7 @@ export function BrandPanel() {
       </div>
 
       <button
-        className="w-full h-10 rounded-xl bg-gradient-to-r from-[#02C0CC] to-[#EF4444] hover:brightness-110 text-white text-[13px] font-semibold mt-3 flex items-center justify-center gap-1.5 transition-all"
+        className="w-full h-10 rounded-xl bg-gradient-to-r from-[#EF4444] to-[#EF4444] hover:brightness-110 text-white text-[13px] font-semibold mt-3 flex items-center justify-center gap-1.5 transition-all"
         onClick={applyBrandToPage}
       >
         <Wand2 size={14} /> Apply brand style to page

@@ -826,7 +826,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                 {turn.mode && (
                   <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-white/40">
                     <Scissors size={10} /> {turn.mode} mode
-                    {READ_ONLY_MODES.includes(turn.mode) && <span className="text-[#02C0CC]">· read-only</span>}
+                    {READ_ONLY_MODES.includes(turn.mode) && <span className="text-[#EF4444]">· read-only</span>}
                   </div>
                 )}
                 {turn.steps && turn.steps.length > 0 && (
@@ -846,8 +846,8 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                   </details>
                 )}
                 {turn.plan && turn.plan.length > 0 && (
-                  <div className="rounded-xl border border-[#02C0CC]/25 bg-[#02C0CC]/8 px-3 py-2">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#02C0CC] mb-1">Proposed plan</p>
+                  <div className="rounded-xl border border-[#EF4444]/25 bg-[#EF4444]/8 px-3 py-2">
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#EF4444] mb-1">Proposed plan</p>
                     <ol className="space-y-0.5">
                       {turn.plan.map((p, j) => (
                         <li key={j} className="text-[11.5px] text-white/75">{j + 1}. {p}</li>
@@ -937,7 +937,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                 {liveMode} mode{liveIntent ? ` · ${liveIntent}` : ''}
               </span>
                   {liveSkills.map((s) => (
-                    <span key={s} className="px-1.5 rounded bg-[#02C0CC]/10 text-[#02C0CC] normal-case">{s}</span>
+                    <span key={s} className="px-1.5 rounded bg-[#EF4444]/10 text-[#EF4444] normal-case">{s}</span>
                   ))}
                 </div>
               )}

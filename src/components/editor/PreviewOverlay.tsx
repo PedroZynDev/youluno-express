@@ -134,7 +134,7 @@ export function PreviewOverlay() {
           <Button
             variant="ghost"
             size="icon"
-            className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', reduceMotion && 'bg-white/15 text-[#02C0CC]')}
+            className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', reduceMotion && 'bg-white/15 text-[#EF4444]')}
             onClick={() => setReduceMotion((v) => !v)}
             aria-label="Toggle reduced motion"
             title="Reduce motion (accessibility)"
@@ -203,7 +203,7 @@ export function PreviewOverlay() {
             <button
               key={i}
               onClick={() => goTo(i)}
-              className={cn('h-2 rounded-full transition-all', i === safeIndex ? 'w-7 bg-[#02C0CC]' : 'w-2 bg-white/25 hover:bg-white/50')}
+              className={cn('h-2 rounded-full transition-all', i === safeIndex ? 'w-7 bg-[#EF4444]' : 'w-2 bg-white/25 hover:bg-white/50')}
               aria-label={`Go to page ${i + 1}`}
               aria-current={i === index}
             />

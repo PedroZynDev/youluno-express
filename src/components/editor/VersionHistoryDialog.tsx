@@ -39,10 +39,10 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-md">
+      <DialogContent className="rounded-[28px] bg-[#111116] border-white/10 text-white sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <History size={18} className="text-[#02C0CC]" /> Version history
+            <History size={18} className="text-[#EF4444]" /> Version history
           </DialogTitle>
           <DialogDescription className="text-white/55">
             Snapshots are stored in this browser for this design. Restoring keeps your current state on undo (Ctrl+Z).
@@ -92,7 +92,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
                       auto
                     </span>
                   )}
-                  {i === 0 && <span className="text-[10px] font-bold text-[#02C0CC] uppercase tracking-wide">latest</span>}
+                  {i === 0 && <span className="text-[10px] font-bold text-[#EF4444] uppercase tracking-wide">latest</span>}
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] text-white/45 mt-0.5">
                   <Layers size={11} /> {v.pages.length} page{v.pages.length > 1 ? 's' : ''}

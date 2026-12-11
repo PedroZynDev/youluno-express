@@ -23,7 +23,7 @@ export function ToolsPanel() {
   const [tab, setTab] = useState<SubTab>('draw')
 
   return (
-    <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
+    <div className="flex flex-col h-full bg-[#111116] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <h3 className="font-bold text-sm">Tools</h3>
         <div className="flex gap-1 mt-2.5 bg-white/[0.05] rounded-xl p-1">
@@ -103,7 +103,7 @@ function DrawTab() {
             <button
               key={c}
               onClick={() => setDrawColor(c)}
-              className={cn('aspect-square rounded-xl border-2 transition-transform hover:scale-105', drawColor === c ? 'border-[#02C0CC] scale-105' : 'border-white/15')}
+              className={cn('aspect-square rounded-xl border-2 transition-transform hover:scale-105', drawColor === c ? 'border-[#EF4444] scale-105' : 'border-white/15')}
               style={{ background: c }}
               aria-label={`Brush color ${c}`}
               aria-pressed={drawColor === c}

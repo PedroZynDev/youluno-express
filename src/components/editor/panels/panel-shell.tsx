@@ -33,8 +33,8 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
   const submit = () => onSearch?.(q.trim())
 
   return (
-    <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
-      <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
+    <div className="flex flex-col h-full bg-[#111116] text-[#F4F4F5]">
+      <div className="px-4 pt-4 pb-3 border-b border-white/[0.08] shrink-0">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm">{title}</h3>
           {onClose && (
@@ -48,7 +48,7 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
 
       {searchPlaceholder && (
         <div className="px-4 pt-3 pb-2 shrink-0">
-          <div className="flex rounded-xl border border-white/10 bg-white/[0.05] focus-within:border-[#EF4444] transition-colors h-10 items-center px-3 gap-2">
+          <div className="flex rounded-xl border border-white/10 bg-[#18181F] focus-within:border-[#EF4444] transition-colors h-10 items-center px-3 gap-2">
             <Search size={15} className="text-white/40 shrink-0" />
             <input
               value={q}
@@ -63,18 +63,17 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
             </button>
           </div>
 
-          {/* canva AI row: Generate (split-radius) + purple Search */}
           <div className="flex gap-2 mt-2">
             <button
-              className="flex-1 h-10 rounded-l-xl rounded-r-none border border-white/12 bg-white/[0.05] hover:bg-white/10 text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+              className="flex-1 h-10 rounded-l-xl rounded-r-none border border-white/10 bg-[#18181F] hover:bg-white/10 text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
               onClick={submit}
-              aria-label={t('Generate with AI')}
-              title={t('Generate with AI (open-source roadmap)')}
+              aria-label="Gerar com IA"
+              title="Gerar com IA"
             >
-              <Sparkles size={14} className="text-[#02C0CC]" /> {t('Generate')}
+              <Sparkles size={14} className="text-[#EF4444]" /> Gerar
             </button>
-            <button className="w-[104px] h-10 rounded-r-xl rounded-l-none bg-[#EF4444] hover:bg-[#DC2626] text-white text-[13px] font-semibold transition-colors" onClick={submit} aria-label={t('Search')}>
-              {t('Search')}
+            <button className="w-[104px] h-10 rounded-r-xl rounded-l-none bg-[#EF4444] hover:bg-[#DC2626] text-white text-[13px] font-semibold transition-colors" onClick={submit} aria-label="Buscar">
+              Buscar
             </button>
           </div>
           {belowSearch}

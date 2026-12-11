@@ -171,7 +171,7 @@ export function ElementsPanel() {
   const searchPlaceholder = 'Search shapes & graphics'
 
   return (
-    <Tabs value={tab} onValueChange={setTab} className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
+    <Tabs value={tab} onValueChange={setTab} className="flex flex-col h-full bg-[#111116] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <h3 className="font-bold text-sm">Elements</h3>
         <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mt-2.5">

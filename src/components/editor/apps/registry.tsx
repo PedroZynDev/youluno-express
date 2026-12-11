@@ -58,7 +58,7 @@ export const CANVIX_APPS: CanvixApp[] = [
 export function AppHeader({ icon: Icon, title, onClose, children }: { icon: LucideIcon; title: string; onClose: () => void; children?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2 mb-3.5">
-      <Icon size={15} className="text-[#02C0CC] shrink-0" />
+      <Icon size={15} className="text-[#EF4444] shrink-0" />
       <span className="text-[13px] font-bold text-white">{title}</span>
       <button className="ml-auto text-[11px] text-white/50 hover:text-white" onClick={onClose}>
         Back to apps

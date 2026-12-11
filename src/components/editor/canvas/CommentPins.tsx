@@ -117,7 +117,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
 
             {/* thread bubble */}
             {open && (
-              <div className="absolute left-0 top-6 w-64 rounded-xl bg-[#16181D] border border-white/15 shadow-2xl p-2.5 z-30" style={{ transform: `scale(${Math.max(0.8, Math.min(1.2, zoom))})`, transformOrigin: 'top left' }}>
+              <div className="absolute left-0 top-6 w-64 rounded-xl bg-[#111116] border border-white/15 shadow-2xl p-2.5 z-30" style={{ transform: `scale(${Math.max(0.8, Math.min(1.2, zoom))})`, transformOrigin: 'top left' }}>
                 <ThreadBubble thread={t} designId={designId} />
               </div>
             )}
@@ -128,7 +128,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
       {/* new-pin composer */}
       {draft && (
         <div
-          className="pointer-events-auto absolute w-64 rounded-xl bg-[#16181D] border border-white/15 shadow-2xl p-2.5 z-30"
+          className="pointer-events-auto absolute w-64 rounded-xl bg-[#111116] border border-white/15 shadow-2xl p-2.5 z-30"
           style={{ left: pan.x + draft.x * zoom, top: pan.y + draft.y * zoom }}
         >
           <div className="flex items-center justify-between mb-1.5">
@@ -151,7 +151,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
             rows={3}
             maxLength={2000}
             placeholder="Type your comment…"
-            className="w-full rounded-lg bg-white/[0.06] border border-white/10 px-2.5 py-2 text-[12px] text-white placeholder:text-white/30 outline-none focus:border-[#02C0CC]/50 resize-none"
+            className="w-full rounded-lg bg-white/[0.06] border border-white/10 px-2.5 py-2 text-[12px] text-white placeholder:text-white/30 outline-none focus:border-[#EF4444]/50 resize-none"
           />
           <div className="flex justify-end gap-1.5 mt-2">
             <Button size="sm" variant="ghost" className="h-7 text-[11px] text-white/60 hover:bg-white/10 hover:text-white" onClick={() => setDraft(null)}>
@@ -270,7 +270,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
           onKeyDown={(e) => e.key === 'Enter' && void addReply()}
           placeholder="Reply…"
           maxLength={2000}
-          className="flex-1 h-7 rounded-lg bg-white/[0.06] border border-white/10 px-2 text-[11px] text-white placeholder:text-white/30 outline-none focus:border-[#02C0CC]/50"
+          className="flex-1 h-7 rounded-lg bg-white/[0.06] border border-white/10 px-2 text-[11px] text-white placeholder:text-white/30 outline-none focus:border-[#EF4444]/50"
         />
         <Button size="sm" className="h-7 w-7 p-0 btn-brand-gradient" disabled={!replyText.trim() || busy} onClick={() => void addReply()} aria-label="Send reply">
           <Send size={10} />

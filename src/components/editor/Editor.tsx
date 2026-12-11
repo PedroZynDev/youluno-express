@@ -512,8 +512,8 @@ export default function Editor() {
           <aside
             className={
               isMobile
-                ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#16181D] shadow-2xl flex flex-col'
-                : 'w-[340px] bg-[#16181D] border-r border-white/[0.07] flex flex-col shrink-0'
+                ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#111116] shadow-2xl flex flex-col'
+                : 'w-[340px] bg-[#111116] border-r border-white/[0.07] flex flex-col shrink-0'
             }
           >
             <CommentsPanel />
@@ -525,8 +525,8 @@ export default function Editor() {
           <aside
             className={
               isMobile
-                ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#16181D] shadow-2xl flex flex-col'
-                : 'w-[320px] bg-[#16181D] border-r border-white/[0.07] flex flex-col shrink-0'
+                ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#111116] shadow-2xl flex flex-col'
+                : 'w-[320px] bg-[#111116] border-r border-white/[0.07] flex flex-col shrink-0'
             }
           >
             {isMobile && (
@@ -554,7 +554,7 @@ export default function Editor() {
 
         {/* v0.5: Animate panel — canva-style right side panel */}
         {animateOpen && (
-          <aside className="w-[300px] bg-[#16181D] border-l border-white/[0.07] flex flex-col shrink-0 hidden md:flex">
+          <aside className="w-[300px] bg-[#111116] border-l border-white/[0.07] flex flex-col shrink-0 hidden md:flex">
             <AnimatePanel onClose={() => setAnimateOpen(false)} />
           </aside>
         )}
@@ -592,10 +592,10 @@ export default function Editor() {
       )}
 
       <Dialog open={shortcutsOpen} onOpenChange={setShortcutsOpen}>
-        <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-sm">
+        <DialogContent className="rounded-[28px] bg-[#111116] border-white/10 text-white sm:max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-              <Keyboard size={18} className="text-[#02C0CC]" /> Keyboard shortcuts
+              <Keyboard size={18} className="text-[#EF4444]" /> Keyboard shortcuts
             </DialogTitle>
           </DialogHeader>
           <div className="divide-y divide-white/[0.07]">

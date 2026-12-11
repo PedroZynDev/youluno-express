@@ -46,7 +46,7 @@ export function ZoomControls() {
   }
 
   return (
-    <div className="absolute bottom-3 right-3 z-30 flex items-center gap-0.5 rounded-xl bg-[#1D1F26]/95 backdrop-blur border border-white/10 shadow-xl shadow-black/40 px-1 py-1">
+    <div className="absolute bottom-3 right-3 z-30 flex items-center gap-0.5 rounded-xl bg-[#0C0C0F]/95 backdrop-blur border border-white/10 shadow-xl shadow-black/40 px-1 py-1">
       <button className="h-10 w-10 rounded-xl flex items-center justify-center text-white/75 hover:bg-white/10 hover:text-white" onClick={zoomOut} aria-label="Zoom out" title="Zoom out">
         <ZoomOut size={16} />
       </button>
@@ -79,7 +79,7 @@ export function ZoomControls() {
       <button
         className={cn(
           'h-10 w-10 rounded-xl flex items-center justify-center hover:bg-white/10 hover:text-white',
-          showGrid ? 'text-[#02C0CC] bg-white/10' : 'text-white/75'
+          showGrid ? 'text-[#EF4444] bg-white/10' : 'text-white/75'
         )}
         onClick={() => setShowGrid(!showGrid)}
         aria-label="Toggle grid"
@@ -94,7 +94,7 @@ export function ZoomControls() {
         <button
           className={cn(
             'h-10 w-10 rounded-xl flex items-center justify-center hover:bg-white/10 hover:text-white',
-            snapToGrid ? 'text-[#02C0CC] bg-white/10' : 'text-white/75'
+            snapToGrid ? 'text-[#EF4444] bg-white/10' : 'text-white/75'
           )}
           onClick={() => setSnapToGrid(!snapToGrid)}
           aria-label="Snap to grid"
@@ -109,7 +109,7 @@ export function ZoomControls() {
         <select
           value={gridSize}
           onChange={(e) => setGridSize(Number(e.target.value))}
-          className="h-8 rounded-lg bg-black/30 border border-white/10 text-[12px] text-white/80 px-1.5 focus:outline-none focus:border-[#02C0CC]"
+          className="h-8 rounded-lg bg-black/30 border border-white/10 text-[12px] text-white/80 px-1.5 focus:outline-none focus:border-[#EF4444]"
           aria-label="Grid size"
           title="Grid size"
           data-testid="grid-size"

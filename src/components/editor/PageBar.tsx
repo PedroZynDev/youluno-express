@@ -65,7 +65,7 @@ export function PageBar() {
                 onClick={() => setCurrentPage(i)}
                 className={cn(
                   'block rounded-md overflow-hidden border-2 transition-all bg-white shadow-md',
-                  i === currentPage ? 'border-[#02C0CC]' : 'border-white/20 hover:border-white/45'
+                  i === currentPage ? 'border-[#EF4444]' : 'border-white/20 hover:border-white/45'
                 )}
                 style={{ height: THUMB_H, width: thumbW }}
                 aria-label={`Go to page ${i + 1}`}
@@ -79,7 +79,7 @@ export function PageBar() {
               </span>
               {i === currentPage && p.notes ? (
                 <span
-                  className="absolute -bottom-1.5 -right-1.5 h-4 w-4 rounded-full bg-[#02C0CC] text-white flex items-center justify-center shadow"
+                  className="absolute -bottom-1.5 -right-1.5 h-4 w-4 rounded-full bg-[#EF4444] text-white flex items-center justify-center shadow"
                   title="This page has speaker notes"
                 >
                   <NotebookPen size={9} />
@@ -111,7 +111,7 @@ export function PageBar() {
       </div>
       <button
         onClick={addPage}
-        className="h-9 w-9 rounded-lg border-2 border-dashed border-white/25 text-white/60 hover:border-[#02C0CC] hover:text-[#02C0CC] flex items-center justify-center shrink-0 bg-white/[0.06]"
+        className="h-9 w-9 rounded-lg border-2 border-dashed border-white/25 text-white/60 hover:border-[#EF4444] hover:text-[#EF4444] flex items-center justify-center shrink-0 bg-white/[0.06]"
         title="Add page"
         aria-label="Add page"
       >
@@ -123,9 +123,9 @@ export function PageBar() {
         <button
           onClick={() => { setNotesOpen((v) => !v); setResizeOpen(false) }}
           className={cn(
-            'h-9 w-9 rounded-lg border text-white/60 hover:border-[#02C0CC] hover:text-[#02C0CC] flex items-center justify-center bg-white/[0.06] transition-colors',
-            notesOpen ? 'border-[#02C0CC] text-[#02C0CC]' : 'border-white/15',
-            page?.notes ? 'text-[#02C0CC]' : ''
+            'h-9 w-9 rounded-lg border text-white/60 hover:border-[#EF4444] hover:text-[#EF4444] flex items-center justify-center bg-white/[0.06] transition-colors',
+            notesOpen ? 'border-[#EF4444] text-[#EF4444]' : 'border-white/15',
+            page?.notes ? 'text-[#EF4444]' : ''
           )}
           title="Speaker notes"
           aria-label="Speaker notes"
@@ -134,7 +134,7 @@ export function PageBar() {
           <NotebookPen size={15} />
         </button>
         {notesOpen && page && (
-          <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="notes-popover">
+          <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#111116] border border-white/10 shadow-2xl p-3" data-testid="notes-popover">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-2">
               Notes — page {currentPage + 1}
             </div>
@@ -143,7 +143,7 @@ export function PageBar() {
               onChange={(e) => setPageNotes(page.id, e.target.value)}
               placeholder="Type speaker notes…"
               data-testid="notes-textarea"
-              className="w-full h-28 resize-none rounded-lg bg-black/30 border border-white/10 px-2.5 py-2 text-[13px] text-white/85 placeholder:text-white/30 focus:outline-none focus:border-[#02C0CC]"
+              className="w-full h-28 resize-none rounded-lg bg-black/30 border border-white/10 px-2.5 py-2 text-[13px] text-white/85 placeholder:text-white/30 focus:outline-none focus:border-[#EF4444]"
             />
             {/* v0.19 (Wave 4): AI notes generation (review gate inside) */}
             <div className="mt-1.5">
@@ -161,8 +161,8 @@ export function PageBar() {
         <button
           onClick={() => (resizeOpen ? setResizeOpen(false) : openResize())}
           className={cn(
-            'h-9 px-2.5 rounded-lg border text-white/60 hover:border-[#02C0CC] hover:text-[#02C0CC] flex items-center gap-1.5 bg-white/[0.06] transition-colors',
-            resizeOpen ? 'border-[#02C0CC] text-[#02C0CC]' : 'border-white/15'
+            'h-9 px-2.5 rounded-lg border text-white/60 hover:border-[#EF4444] hover:text-[#EF4444] flex items-center gap-1.5 bg-white/[0.06] transition-colors',
+            resizeOpen ? 'border-[#EF4444] text-[#EF4444]' : 'border-white/15'
           )}
           title="Resize this page"
           aria-label="Resize this page"
@@ -176,7 +176,7 @@ export function PageBar() {
           {page?.width && page?.height ? <span className="w-1.5 h-1.5 rounded-full bg-[#FFB84C]" title="Custom page size" /> : null}
         </button>
         {resizeOpen && sizeDraft && page && (
-          <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="page-size-popover">
+          <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#111116] border border-white/10 shadow-2xl p-3" data-testid="page-size-popover">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-2">
               Page {currentPage + 1} size
             </div>
@@ -187,7 +187,7 @@ export function PageBar() {
                   inputMode="numeric"
                   value={sizeDraft.w}
                   onChange={(e) => setSizeDraft({ ...sizeDraft, w: e.target.value.replace(/[^0-9]/g, '') })}
-                  className="w-full h-8 rounded-lg bg-black/30 border border-white/10 px-2 text-[13px] text-white focus:outline-none focus:border-[#02C0CC]"
+                  className="w-full h-8 rounded-lg bg-black/30 border border-white/10 px-2 text-[13px] text-white focus:outline-none focus:border-[#EF4444]"
                   data-testid="page-size-w"
                 />
               </label>
@@ -198,7 +198,7 @@ export function PageBar() {
                   inputMode="numeric"
                   value={sizeDraft.h}
                   onChange={(e) => setSizeDraft({ ...sizeDraft, h: e.target.value.replace(/[^0-9]/g, '') })}
-                  className="w-full h-8 rounded-lg bg-black/30 border border-white/10 px-2 text-[13px] text-white focus:outline-none focus:border-[#02C0CC]"
+                  className="w-full h-8 rounded-lg bg-black/30 border border-white/10 px-2 text-[13px] text-white focus:outline-none focus:border-[#EF4444]"
                   data-testid="page-size-h"
                 />
               </label>
@@ -211,7 +211,7 @@ export function PageBar() {
                   className={cn(
                     'h-7 rounded-lg text-[10.5px] leading-tight border transition-colors',
                     sizeDraft.w === String(p.width) && sizeDraft.h === String(p.height)
-                      ? 'border-[#02C0CC] text-[#02C0CC] bg-[#02C0CC]/10'
+                      ? 'border-[#EF4444] text-[#EF4444] bg-[#EF4444]/10'
                       : 'border-white/10 text-white/60 hover:border-white/30'
                   )}
                 >
@@ -222,7 +222,7 @@ export function PageBar() {
             <div className="flex items-center gap-2">
               <button
                 onClick={applyResize}
-                className="flex-1 h-8 rounded-lg bg-[#02C0CC] text-[#0B0C10] text-xs font-semibold flex items-center justify-center gap-1 hover:bg-[#02C0CC]/85"
+                className="flex-1 h-8 rounded-lg bg-[#EF4444] text-[#0B0C10] text-xs font-semibold flex items-center justify-center gap-1 hover:bg-[#EF4444]/85"
                 data-testid="page-size-apply"
               >
                 <Check size={13} /> Apply
