@@ -1,7 +1,7 @@
 'use client'
 
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { Search, Sparkles, Clock, X, Check, Gem, BadgeCheck, BookMarked, Trash2, Braces } from 'lucide-react'
+import { Search, Sparkles, Clock, X, Check, Gem, BadgeCheck, BookMarked, Trash2, Braces, FileUp, Layers, Loader2 } from 'lucide-react'
 import { TEMPLATES, type TemplateDef } from '@/lib/templates'
 import { fillTemplateFields } from '@/lib/templates/fields'
 import { useEditorStore } from '@/store/editor-store'
@@ -9,6 +9,19 @@ import { DesignPreview } from '@/components/design-preview'
 import { ensureDocumentFonts } from '@/lib/fonts/loader'
 import { cn } from '@/lib/utils'
 import { TEMPLATE_CATEGORIES, type PageData } from '@/lib/types'
+import { toast } from '@/hooks/use-toast'
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+
+interface PsdTemplateEntry {
+  id: string
+  name: string
+  file: string
+  preview: string | null
+  width: number
+  height: number
+  layers: number
+}
 
 /** v0.17 (Wave 2): the shape GET /api/templates/user returns */
 interface UserTemplateRecord {
@@ -31,6 +44,9 @@ export function TemplatesPanel() {
   const [preview, setPreview] = useState<TemplateDef | null>(null)
   // v0.17 (Wave 2): user-saved templates + smart-template fill dialog
   const [userTemplates, setUserTemplates] = useState<UserTemplateRecord[]>([])
+  const [psdTemplates, setPsdTemplates] = useState<PsdTemplateEntry[]>([])
+  const [importingPsd, setImportingPsd] = useState<string | null>(null)
+  const psdInputRef = useRef<HTMLInputElement | null>(null)
   const [fillTarget, setFillTarget] = useState<TemplateDef | null>(null)
   const [fillValues, setFillValues] = useState<Record<string, string>>({})
 
@@ -39,7 +55,56 @@ export function TemplatesPanel() {
       .then((r) => (r.ok ? r.json() : { templates: [] }))
       .then((b: { templates?: UserTemplateRecord[] }) => setUserTemplates(b.templates ?? []))
       .catch(() => setUserTemplates([]))
+
+    fetch(`${BASE_PATH}/templates-psd/manifest.json`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : { templates: [] }))
+      .then((b: { templates?: PsdTemplateEntry[] }) => setPsdTemplates(Array.isArray(b.templates) ? b.templates : []))
+      .catch(() => setPsdTemplates([]))
   }, [])
+
+  const handlePsdUpload = async (file: File) => {
+    setImportingPsd('upload')
+    try {
+      const { importPsdFile, applyPsdTemplateToEditor } = await import('@/lib/psd-import')
+      const { template, layerCount } = await importPsdFile(file)
+      applyPsdTemplateToEditor(template)
+      toast({
+        title: 'PSD importado com sucesso',
+        description: `${template.name} — ${layerCount} camada${layerCount === 1 ? '' : 's'} editáve${layerCount === 1 ? 'l' : 'is'}.`,
+      })
+    } catch (err) {
+      toast({
+        title: 'Erro ao importar PSD',
+        description: err instanceof Error ? err.message : 'Verifique se o arquivo .psd é válido.',
+      })
+    } finally {
+      setImportingPsd(null)
+    }
+  }
+
+  const handlePsdTemplateClick = async (entry: PsdTemplateEntry) => {
+    if (importingPsd) return
+    setImportingPsd(entry.id)
+    try {
+      const { importPsdFromUrl, applyPsdTemplateToEditor } = await import('@/lib/psd-import')
+      const { template, layerCount } = await importPsdFromUrl(
+        `${BASE_PATH}/templates-psd/${encodeURIComponent(entry.file)}`,
+        entry.name,
+      )
+      applyPsdTemplateToEditor(template)
+      toast({
+        title: 'Modelo PSD aberto',
+        description: `${entry.name} — ${layerCount} camada${layerCount === 1 ? '' : 's'} editáve${layerCount === 1 ? 'l' : 'is'}.`,
+      })
+    } catch (err) {
+      toast({
+        title: 'Não foi possível abrir o modelo PSD',
+        description: err instanceof Error ? err.message : 'Tente novamente.',
+      })
+    } finally {
+      setImportingPsd(null)
+    }
+  }
 
   // brief skeleton on first open (canva templates load with skeletons)
   useEffect(() => {
@@ -100,26 +165,43 @@ export function TemplatesPanel() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#111116] text-[#EDEEF2]">
-      <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
-        <div className="flex items-center justify-between">
-          <h3 className="font-bold text-sm">Templates</h3>
-          {/* v0.7: the promise — every template, free forever */}
-          <span className="flex items-center gap-1 text-[10px] font-bold text-[#00E5A0] bg-[#00E5A0]/10 border border-[#00E5A0]/25 rounded-full px-2 py-0.5">
-            <BadgeCheck size={11} /> 100% free forever
-          </span>
+    <div className="flex flex-col h-full bg-[#111116] text-[#F4F4F5]">
+      <div className="px-4 pt-4 pb-3 border-b border-white/[0.08] shrink-0">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-bold text-sm">Modelos</h3>
+          <button
+            type="button"
+            disabled={importingPsd !== null}
+            onClick={() => psdInputRef.current?.click()}
+            className="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#EF4444] hover:bg-[#DC2626] rounded-lg px-2.5 py-1 transition-colors disabled:opacity-60"
+            aria-label="Importar arquivo PSD"
+          >
+            {importingPsd === 'upload' ? <Loader2 size={12} className="animate-spin" /> : <FileUp size={12} />}
+            Importar PSD
+          </button>
+          <input
+            ref={psdInputRef}
+            type="file"
+            accept=".psd,image/vnd.adobe.photoshop"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              e.target.value = ''
+              if (file) void handlePsdUpload(file)
+            }}
+          />
         </div>
-        <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mt-2.5">
+        <div className="flex items-center gap-2 h-9 rounded-lg bg-[#18181F] border border-white/10 focus-within:border-[#EF4444] px-2.5 mt-2.5">
           <Search size={13} className="text-white/40 shrink-0" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-            placeholder="Search templates"
-            aria-label="Search templates"
+            placeholder="Buscar modelos ou PSDs"
+            aria-label="Buscar modelos"
           />
           {query && (
-            <button onClick={() => setQuery('')} aria-label="Clear search" className="text-white/40 hover:text-white">
+            <button onClick={() => setQuery('')} aria-label="Limpar busca" className="text-white/40 hover:text-white">
               <X size={12} />
             </button>
           )}

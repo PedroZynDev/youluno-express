@@ -426,7 +426,7 @@ export default function Editor() {
     return () => window.removeEventListener('paste', onPaste)
   }, [])
 
-  // ── drag & drop image files onto the canvas ───────────────
+  // ── drag & drop image or PSD files onto the canvas ───────
   useEffect(() => {
     const onDragOver = (e: DragEvent) => {
       if (e.dataTransfer?.types.includes('Files')) {
@@ -438,7 +438,26 @@ export default function Editor() {
       const files = e.dataTransfer?.files
       if (!files?.length) return
       e.preventDefault()
-      const images = Array.from(files).filter((f) => f.type.startsWith('image/'))
+      const fileArr = Array.from(files)
+      const psdFile = fileArr.find((f) => /\.psd$/i.test(f.name) || f.type === 'image/vnd.adobe.photoshop')
+      if (psdFile) {
+        try {
+          const { importPsdFile, applyPsdTemplateToEditor } = await import('@/lib/psd-import')
+          const { template, layerCount } = await importPsdFile(psdFile)
+          applyPsdTemplateToEditor(template)
+          toast({
+            title: 'PSD importado com sucesso',
+            description: `${template.name} — ${layerCount} camada${layerCount === 1 ? '' : 's'} editáve${layerCount === 1 ? 'l' : 'is'}.`,
+          })
+        } catch (err) {
+          toast({
+            title: 'Erro ao importar PSD',
+            description: err instanceof Error ? err.message : 'Arquivo .psd inválido.',
+          })
+        }
+        return
+      }
+      const images = fileArr.filter((f) => f.type.startsWith('image/'))
       if (!images.length) return
       const { addImageFromFile, fillFrameAt, readImageFile } = await import('./add-element')
       const { canvasBridge } = await import('./canvas/canvas-bridge')
@@ -468,6 +487,52 @@ export default function Editor() {
       window.removeEventListener('dragover', onDragOver)
       window.removeEventListener('drop', onDrop)
     }
+  }, [])
+
+  // ── ?psd=<url> query param & postMessage('youluno:open-psd') ──
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const psdUrl = params.get('psd')
+    if (psdUrl) {
+      void import('@/lib/psd-import').then(async ({ importPsdFromUrl, applyPsdTemplateToEditor }) => {
+        try {
+          const { template, layerCount } = await importPsdFromUrl(psdUrl)
+          applyPsdTemplateToEditor(template)
+          toast({
+            title: 'PSD carregado',
+            description: `${template.name} — ${layerCount} camadas editáveis.`,
+          })
+        } catch (err) {
+          toast({
+            title: 'Não foi possível carregar o PSD',
+            description: err instanceof Error ? err.message : 'Verifique o arquivo .psd.',
+          })
+        }
+      })
+    }
+
+    const onMessage = (e: MessageEvent) => {
+      const data = e.data as { type?: string; name?: string; buffer?: ArrayBuffer } | null
+      if (!data || data.type !== 'youluno:open-psd' || !(data.buffer instanceof ArrayBuffer)) return
+      void import('@/lib/psd-import').then(async ({ parsePsdBuffer, applyPsdTemplateToEditor }) => {
+        try {
+          const template = await parsePsdBuffer(data.buffer as ArrayBuffer, data.name || 'Modelo PSD')
+          applyPsdTemplateToEditor(template)
+          const count = template.pages[0]?.elements.length ?? 0
+          toast({
+            title: 'PSD importado com sucesso',
+            description: `${template.name} — ${count} camadas editáveis.`,
+          })
+        } catch (err) {
+          toast({
+            title: 'Erro ao importar PSD',
+            description: err instanceof Error ? err.message : 'Arquivo .psd inválido.',
+          })
+        }
+      })
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
   }, [])
 
   // ── render panel ───────────────────────────────────────────
