@@ -377,110 +377,25 @@ export interface SizePreset {
   hint: string
 }
 
-/** the eight historic quick-start cards (unchanged) */
+/** Somente formatos 16:9 focados em YouTube e Thumbnails */
 export const PRESET_SIZES = [
-  { name: 'Instagram post', width: 1080, height: 1080, hint: '1080 × 1080 px' },
-  { name: 'Instagram story', width: 1080, height: 1920, hint: '1080 × 1920 px' },
-  { name: 'Presentation', width: 1920, height: 1080, hint: '1920 × 1080 px' },
-  { name: 'Poster', width: 1240, height: 1754, hint: 'A4 poster' },
-  { name: 'Logo', width: 500, height: 500, hint: '500 × 500 px' },
-  { name: 'YouTube thumbnail', width: 1280, height: 720, hint: '1280 × 720 px' },
-  { name: 'Facebook cover', width: 1640, height: 856, hint: '1640 × 856 px' },
-  { name: 'Business card', width: 1050, height: 600, hint: '1.75 × 1 in' },
+  { name: 'Thumbnail YouTube HD', width: 1280, height: 720, hint: '1280 × 720 px · 16:9' },
+  { name: 'Thumbnail Full HD', width: 1920, height: 1080, hint: '1920 × 1080 px · 16:9' },
+  { name: 'Thumbnail 4K Ultra HD', width: 3840, height: 2160, hint: '3840 × 2160 px · 16:9' },
+  { name: 'Tela Final YouTube', width: 1920, height: 1080, hint: '1920 × 1080 px · 16:9' },
+  { name: 'Banner do Canal', width: 2560, height: 1440, hint: '2560 × 1440 px · 16:9' },
 ] as const
 
-// ── v0.17 (Wave 2): the full preset catalog — 60+ sizes across five
-// groups. The dashboard quick cards stay PRESET_SIZES; the grouped
-// browser behind "More sizes" renders PRESET_GROUPS.
 export const PRESET_GROUPS: { id: string; label: string; presets: SizePreset[] }[] = [
   {
-    id: 'social',
-    label: 'Social media',
+    id: 'youtube',
+    label: 'YouTube & Thumbnails (16:9)',
     presets: [
-      { name: 'Instagram post', width: 1080, height: 1080, hint: '1080 × 1080 px' },
-      { name: 'Instagram portrait', width: 1080, height: 1350, hint: '1080 × 1350 px' },
-      { name: 'Instagram story', width: 1080, height: 1920, hint: '1080 × 1920 px' },
-      { name: 'Facebook post', width: 1200, height: 630, hint: '1200 × 630 px' },
-      { name: 'Facebook cover', width: 1640, height: 856, hint: '1640 × 856 px' },
-      { name: 'Facebook ad', width: 1200, height: 628, hint: '1200 × 628 px' },
-      { name: 'X post', width: 1600, height: 900, hint: '1600 × 900 px' },
-      { name: 'X header', width: 1500, height: 500, hint: '1500 × 500 px' },
-      { name: 'LinkedIn post', width: 1200, height: 1200, hint: '1200 × 1200 px' },
-      { name: 'LinkedIn banner', width: 1584, height: 396, hint: '1584 × 396 px' },
-      { name: 'Pinterest pin', width: 1000, height: 1500, hint: '1000 × 1500 px' },
-      { name: 'Pinterest long pin', width: 1000, height: 2100, hint: '1000 × 2100 px' },
-      { name: 'TikTok video', width: 1080, height: 1920, hint: '1080 × 1920 px' },
-      { name: 'Threads post', width: 1080, height: 1350, hint: '1080 × 1350 px' },
-      { name: 'WhatsApp status', width: 1080, height: 1920, hint: '1080 × 1920 px' },
-      { name: 'Twitch banner', width: 1920, height: 480, hint: '1920 × 480 px' },
-      { name: 'Discord banner', width: 960, height: 540, hint: '960 × 540 px' },
-    ],
-  },
-  {
-    id: 'video',
-    label: 'Video & thumbnails',
-    presets: [
-      { name: 'YouTube thumbnail', width: 1280, height: 720, hint: '1280 × 720 px' },
-      { name: 'YouTube banner', width: 2560, height: 1440, hint: '2560 × 1440 px' },
-      { name: 'YouTube end screen', width: 1920, height: 1080, hint: '1920 × 1080 px' },
-      { name: 'Video 16:9', width: 1920, height: 1080, hint: '1920 × 1080 px' },
-      { name: 'Video 9:16', width: 1080, height: 1920, hint: '1080 × 1920 px' },
-      { name: 'Video 1:1', width: 1080, height: 1080, hint: '1080 × 1080 px' },
-      { name: 'Video 4:5', width: 1080, height: 1350, hint: '1080 × 1350 px' },
-      { name: 'Podcast cover', width: 1400, height: 1400, hint: '1400 × 1400 px' },
-    ],
-  },
-  {
-    id: 'docs',
-    label: 'Presentations & docs',
-    presets: [
-      { name: 'Presentation 16:9', width: 1920, height: 1080, hint: '1920 × 1080 px' },
-      { name: 'Presentation 4:3', width: 1440, height: 1080, hint: '1440 × 1080 px' },
-      { name: 'A4 document', width: 1240, height: 1754, hint: 'A4 portrait' },
-      { name: 'A4 landscape', width: 1754, height: 1240, hint: 'A4 landscape' },
-      { name: 'US Letter doc', width: 1275, height: 1650, hint: '8.5 × 11 in' },
-      { name: 'Resume', width: 1240, height: 1754, hint: 'A4 one-pager' },
-      { name: 'Invoice', width: 1240, height: 1754, hint: 'A4 one-pager' },
-      { name: 'Certificate', width: 1754, height: 1240, hint: 'A4 landscape' },
-      { name: 'Ebook page', width: 1600, height: 2400, hint: '1600 × 2400 px' },
-    ],
-  },
-  {
-    id: 'print',
-    label: 'Print',
-    presets: [
-      { name: 'Poster A4', width: 1240, height: 1754, hint: 'A4 poster' },
-      { name: 'Poster A3', width: 1754, height: 2480, hint: 'A3 poster' },
-      { name: 'Poster 18 × 24 in', width: 1800, height: 2400, hint: '18 × 24 in' },
-      { name: 'Flyer', width: 1240, height: 1754, hint: 'A4 flyer' },
-      { name: 'Business card', width: 1050, height: 600, hint: '1.75 × 1 in' },
-      { name: 'Business card EU', width: 1004, height: 650, hint: '85 × 55 mm' },
-      { name: 'Postcard', width: 1800, height: 1200, hint: '6 × 4 in' },
-      { name: 'Menu', width: 1240, height: 1754, hint: 'A4 menu' },
-      { name: 'Ticket', width: 700, height: 350, hint: '700 × 350 px' },
-      { name: 'Invitation', width: 1050, height: 750, hint: '5 × 7 in at 150 DPI' },
-      { name: 'Book cover', width: 1600, height: 2400, hint: '1600 × 2400 px' },
-      { name: 'Album cover', width: 1400, height: 1400, hint: '1400 × 1400 px' },
-      { name: 'Sticker sheet', width: 1200, height: 1800, hint: 'A4 sheet' },
-    ],
-  },
-  {
-    id: 'web',
-    label: 'Web & marketing',
-    presets: [
-      { name: 'Web banner', width: 1920, height: 600, hint: '1920 × 600 px' },
-      { name: 'Hero header', width: 2560, height: 1440, hint: '2560 × 1440 px' },
-      { name: 'Leaderboard ad', width: 728, height: 90, hint: '728 × 90 px' },
-      { name: 'Square ad', width: 300, height: 250, hint: '300 × 250 px' },
-      { name: 'Skyscraper ad', width: 160, height: 600, hint: '160 × 600 px' },
-      { name: 'Email header', width: 1200, height: 400, hint: '1200 × 400 px' },
-      { name: 'Newsletter', width: 1200, height: 1600, hint: '1200 × 1600 px' },
-      { name: 'Infographic', width: 800, height: 2000, hint: '800 × 2000 px' },
-      { name: 'Favicon', width: 512, height: 512, hint: '512 × 512 px' },
-      { name: 'App icon', width: 1024, height: 1024, hint: '1024 × 1024 px' },
-      { name: 'Logo', width: 500, height: 500, hint: '500 × 500 px' },
-      { name: 'Desktop wallpaper', width: 1920, height: 1080, hint: '1920 × 1080 px' },
-      { name: 'Phone wallpaper', width: 1080, height: 1920, hint: '1080 × 1920 px' },
+      { name: 'Thumbnail YouTube HD', width: 1280, height: 720, hint: '1280 × 720 px · 16:9' },
+      { name: 'Thumbnail Full HD', width: 1920, height: 1080, hint: '1920 × 1080 px · 16:9' },
+      { name: 'Thumbnail 4K Ultra HD', width: 3840, height: 2160, hint: '3840 × 2160 px · 16:9' },
+      { name: 'Tela Final YouTube', width: 1920, height: 1080, hint: '1920 × 1080 px · 16:9' },
+      { name: 'Banner do Canal', width: 2560, height: 1440, hint: '2560 × 1440 px · 16:9' },
     ],
   },
 ]

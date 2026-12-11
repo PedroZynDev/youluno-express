@@ -16,27 +16,18 @@
 import { createPage, type PageData, type TemplateRecord } from '../types'
 import type { TemplateDef } from './helpers'
 import { COLLECTION_V07 } from './collection-v07'
-import { COLLECTION_V08_SOCIAL } from './collection-v08-social'
-import { COLLECTION_V08_DECKS } from './collection-v08-decks'
-import { COLLECTION_V08_PRINT } from './collection-v08-print'
-import { COLLECTION_V08_DOCS } from './collection-v08-docs'
 import { COLLECTION_V08_THUMBNAILS } from './collection-v08-thumbnails'
-import { COLLECTION_V08_LOGOS } from './collection-v08-logos'
-import { COLLECTION_V17_FIELDS } from './collection-v17-fields'
 import { templateVariants } from './variants'
 
 export type { TemplateDef } from './helpers'
 
-/** the hand-authored library (122 designs) */
+const isYoutube16x9 = (t: TemplateDef) =>
+  t.category === 'thumbnail' && Math.abs(t.width / t.height - 16 / 9) < 0.02
+
+/** Somente templates 16:9 focados em YouTube e Thumbnails */
 export const BASE_TEMPLATES: TemplateDef[] = [
-  ...COLLECTION_V07,
-  ...COLLECTION_V08_SOCIAL,
-  ...COLLECTION_V08_DECKS,
-  ...COLLECTION_V08_PRINT,
-  ...COLLECTION_V08_DOCS,
-  ...COLLECTION_V08_THUMBNAILS,
-  ...COLLECTION_V08_LOGOS,
-  ...COLLECTION_V17_FIELDS,
+  ...COLLECTION_V08_THUMBNAILS.filter(isYoutube16x9),
+  ...COLLECTION_V07.filter(isYoutube16x9),
 ]
 
 /**

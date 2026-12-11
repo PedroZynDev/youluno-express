@@ -9,6 +9,7 @@ import { DesignPreview } from '@/components/design-preview'
 import type { DesignRecord } from '@/lib/types'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { fetchDesign, listDesignsLocal } from '@/components/dashboard/hooks'
 
 interface DesignRow {
   id: string
@@ -27,30 +28,16 @@ export function ProjectsPanel() {
   const [query, setQuery] = useState('')
 
   useEffect(() => {
-    let alive = true
-    // v0.11.2 fix: /api/designs is keyset-paginated since v0.9.2 and returns
-    // { designs: [...], nextCursor } — this panel still assumed the pre-v0.9.2
-    // bare array, so the envelope object hit `.filter()` and crashed the whole
-    // editor tree ("This page couldn't load"). The panel is a quick switcher;
-    // the first page (60 rows, newest first) is the right scope.
-    fetch('/api/designs', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('failed'))))
-      .then((body: { designs?: DesignRow[] }) => {
-        if (alive) setDesigns(Array.isArray(body?.designs) ? body.designs : [])
-      })
-      .catch(() => { if (alive) setDesigns([]) })
-    return () => { alive = false }
+    setDesigns(listDesignsLocal())
   }, [])
 
   const open = (row: DesignRow) => {
-    // fetch full record then load into editor
-    fetch(`/api/designs/${row.id}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('failed'))))
+    fetchDesign(row.id)
       .then((d: DesignRecord) => {
         openEditor(d)
-        toast({ title: `Opened “${d.name}”` })
+        toast({ title: `Aberto “${d.name}”` })
       })
-      .catch(() => toast({ title: 'Could not open that design', variant: 'destructive' }))
+      .catch(() => toast({ title: 'Não foi possível abrir esse design', variant: 'destructive' }))
   }
 
   const filtered = (designs ?? []).filter((d) => d.name.toLowerCase().includes(query.toLowerCase()))

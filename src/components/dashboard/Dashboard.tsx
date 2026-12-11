@@ -615,117 +615,8 @@ export function Dashboard() {
               className="btn-cv rounded-full px-4 gap-1.5 h-10"
               onClick={() => setCustomOpen(true)}
             >
-              <Plus size={16} /> <span className="hidden sm:inline">Custom size</span>
+              <Plus size={16} /> <span className="hidden sm:inline">Tamanho personalizado</span>
             </Button>
-            {/* ── account area (v0.9: real accounts, free forever) ── */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  className="h-10 w-10 rounded-full bg-gradient-to-br from-[#02C0CC] to-[#7630D7] text-white text-[13px] font-extrabold flex items-center justify-center shrink-0 hover:brightness-110 transition-all"
-                  aria-label="Account menu"
-                  title={user ? `Signed in as ${user.username}` : 'Sign in — free forever'}
-                  // v0.26 perf: warm the profile dialog's two API calls the
-                  // moment the user shows intent (menu open) — the dialog
-                  // itself then renders from the prefetched data instead of
-                  // starting its requests on click (~2 network round-trips
-                  // saved on the reported "5–6 s to open profile")
-                  onPointerEnter={() => {
-                    if (!user) return
-                    void fetch('/api/profile/ai-providers', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => {})
-                    void fetch('/api/keys', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => {})
-                  }}
-                >
-                  {user ? user.username.slice(0, 2).toUpperCase() : 'CV'}
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64 bg-[#16181D] border-white/10 text-white">
-                <div className="px-3 py-2.5 border-b border-white/[0.07]">
-                  {user ? (
-                    <>
-                      <div className="text-[13px] font-semibold text-[#00C4CC]">@{user.username}</div>
-                      <div className="text-[11px] text-white/45">Your designs are private to your account</div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="text-[13px] font-semibold">You are browsing anonymously</div>
-                      <div className="text-[11px] text-white/45">Free account — keep your designs yours</div>
-                    </>
-                  )}
-                </div>
-                {user ? (
-                  <>
-                    {mineCount > 0 && (
-                      <DropdownMenuItem
-                        className="gap-2"
-                        disabled={adopting}
-                        onClick={async () => {
-                          setAdopting(true)
-                          try {
-                            const adopted = await adoptAllDesigns()
-                            await refresh()
-                            toast({ title: `${adopted} design${adopted === 1 ? '' : 's'} moved into your account` })
-                          } catch {
-                            toast({ title: 'Could not adopt designs', variant: 'destructive' })
-                          } finally {
-                            setAdopting(false)
-                          }
-                        }}
-                      >
-                        <FolderInput size={14} /> {adopting ? 'Adopting…' : `Save my designs to this account (${mineCount})`}
-                      </DropdownMenuItem>
-                    )}
-                    {legacyCount > 0 && (
-                      <DropdownMenuItem
-                        className="gap-2"
-                        disabled={adopting}
-                        onClick={async () => {
-                          const ok = window.confirm(
-                            `Adopt ${legacyCount} legacy design${legacyCount === 1 ? '' : 's'} created before accounts existed?\n\n` +
-                              'Only do this if this Canvix instance (or its shared designs) is yours — ' +
-                              'on a shared deployment, legacy designs may include other people\u2019s work.',
-                          )
-                          if (!ok) return
-                          setAdopting(true)
-                          try {
-                            const adopted = await adoptAllDesigns(true)
-                            await Promise.all([refreshAuth(), refresh()])
-                            toast({ title: `${adopted} design${adopted === 1 ? '' : 's'} moved into your account` })
-                          } catch {
-                            toast({ title: 'Could not adopt designs', variant: 'destructive' })
-                          } finally {
-                            setAdopting(false)
-                          }
-                        }}
-                      >
-                        <FolderInput size={14} /> Adopt legacy (pre-accounts) designs ({legacyCount})
-                      </DropdownMenuItem>
-                    )}
-                    <DropdownMenuItem className="gap-2" onClick={() => setProfileOpen(true)}>
-                      <UserRound size={14} /> Profile &amp; AI keys
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="gap-2" onClick={() => void logout().then(() => { void refreshAuth(); void refresh() })}>
-                      <LogOut size={14} /> Sign out
-                    </DropdownMenuItem>
-                  </>
-                ) : (
-                  <>
-                    <DropdownMenuItem className="gap-2" onClick={() => { setAuthMode('login'); setAuthOpen(true) }}>
-                      <LogIn size={14} /> Sign in
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="gap-2" onClick={() => { setAuthMode('register'); setAuthOpen(true) }}>
-                      <LogIn size={14} /> Create a free account
-                    </DropdownMenuItem>
-                  </>
-                )}
-                <div className="my-1 border-t border-white/[0.07]" />
-                <DropdownMenuCheckboxItem checked={projectsFirst} onCheckedChange={writeProjectsFirst}>
-                  Mostrar projetos primeiro
-                </DropdownMenuCheckboxItem>
-                <DropdownMenuItem className="gap-2" onClick={() => setHelpOpen(true)}>
-                  <CircleHelp size={14} /> Ajuda e atalhos
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </div>
         </div>
       </header>
@@ -734,9 +625,9 @@ export function Dashboard() {
         {/* ── Hero ── */}
         <section className="pt-8 pb-2">
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">
-            O que você vai <span className="text-brand-gradient">criar</span> hoje?
+            Crie sua <span className="text-brand-gradient">Thumbnail 16:9</span> em minutos
           </h1>
-          <p className="mt-2 text-center text-sm text-white/50">Arraste, solte e crie thumbnails e artes em minutos no Youluno Express.</p>
+          <p className="mt-2 text-center text-sm text-white/50">Arraste, solte e personalize capas para o seu canal no YouTube com o Youluno Express.</p>
         </section>
 
         {sectionOrder.map((section) => section === 'discovery' ? (
@@ -744,9 +635,9 @@ export function Dashboard() {
             {/* ── Start a new design ── */}
             <section className={projectsFirst ? 'pt-12' : 'pt-6'}>
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold">Start a new design</h2>
+                <h2 className="text-xl font-bold">Começar nova arte para YouTube (16:9)</h2>
               </div>
-              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-3">
+              <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 {PRESET_SIZES.map((preset, i) => {
                   const Icon = PRESET_ICONS[i % PRESET_ICONS.length]
                   return (
@@ -755,7 +646,7 @@ export function Dashboard() {
                       onClick={() => startBlank(preset.width, preset.height, preset.name)}
                       disabled={creating}
                       className="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-[#16171D] p-4 hover:border-[#7630D7]/60 hover:bg-[#1C1E28] transition-all disabled:opacity-50"
-                      aria-label={`Create ${preset.name}`}
+                      aria-label={`Criar ${preset.name}`}
                     >
                       <span className="h-10 w-10 rounded-xl bg-brand-gradient-soft text-[#A78BFA] flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Icon size={19} />
@@ -766,16 +657,16 @@ export function Dashboard() {
                   )
                 })}
                 <button
-                  onClick={() => { setSizesOpen(true); setSizeQuery('') }}
+                  onClick={() => setCustomOpen(true)}
                   disabled={creating}
                   className="group flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/20 bg-transparent p-4 hover:border-[#7630D7]/60 hover:bg-[#1C1E28] transition-all disabled:opacity-50"
-                  aria-label="Browse all design sizes"
+                  aria-label="Tamanho personalizado"
                 >
                   <span className="h-10 w-10 rounded-xl bg-brand-gradient-soft text-[#A78BFA] flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Maximize size={19} />
                   </span>
-                  <span className="text-[13px] font-semibold text-center leading-tight">More sizes</span>
-                  <span className="text-[11px] text-white/40">60+ presets</span>
+                  <span className="text-[13px] font-semibold text-center leading-tight">Personalizado</span>
+                  <span className="text-[11px] text-white/40">Largura × Altura</span>
                 </button>
               </div>
             </section>
@@ -783,39 +674,12 @@ export function Dashboard() {
             {/* ── Templates ── */}
             <section id="cv-templates" className="pt-12 scroll-mt-20">
               <div className="flex items-center justify-between flex-wrap gap-3">
-                <h2 className="text-xl font-bold">Templates</h2>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <button
-                    onClick={() => setCategory('all')}
-                    className={cn(
-                      'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors',
-                      category === 'all'
-                        ? 'bg-[#7630D7] text-white border-transparent'
-                        : 'bg-transparent border-white/12 text-white/60 hover:border-white/30 hover:text-white'
-                    )}
-                  >
-                    <LayoutGrid size={14} /> All
-                  </button>
-                  {TEMPLATE_CATEGORIES.map((c) => {
-                    const Icon = CATEGORY_ICONS[c.id] ?? LayoutGrid
-                    return (
-                      <button
-                        key={c.id}
-                        onClick={() => setCategory(c.id)}
-                        className={cn(
-                          'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors',
-                          category === c.id
-                            ? 'bg-[#7630D7] text-white border-transparent'
-                            : 'bg-transparent border-white/12 text-white/60 hover:border-white/30 hover:text-white'
-                        )}
-                      >
-                        <Icon size={14} /> {c.label}
-                      </button>
-                    )
-                  })}
-                </div>
+                <h2 className="text-xl font-bold">Modelos de Thumbnail 16:9</h2>
+                <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium bg-[#7630D7] text-white">
+                  <Video size={14} /> YouTube 16:9 ({filteredTemplates.length})
+                </span>
               </div>
-              <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {filteredTemplates.map((t) => (
                   <button
                     key={t.slug}
@@ -863,16 +727,16 @@ export function Dashboard() {
 
             {/* ── Brand kit ── */}
             <section id="cv-brand" className="pt-12 scroll-mt-20">
-              <h2 className="text-xl font-bold">Brand kit</h2>
+              <h2 className="text-xl font-bold">Kit de Marca</h2>
               <div className="mt-4 rounded-2xl border border-white/10 bg-[#16171D] p-5 flex flex-col sm:flex-row items-center gap-6">
                 <div className="flex gap-2">
-                  {(['#7630D7', '#02C0CC', '#FF5C8A', '#1F142E', '#FFD166'] as const).map((c) => (
-                    <span key={c} className="h-10 w-10 rounded-xl border border-white/15" style={{ background: c }} aria-label={`Brand color ${c}`} />
+                  {(['#EF4444', '#FFFFFF', '#18181B', '#FACC15', '#7630D7'] as const).map((c) => (
+                    <span key={c} className="h-10 w-10 rounded-xl border border-white/15" style={{ background: c }} aria-label={`Cor da marca ${c}`} />
                   ))}
                 </div>
                 <div className="flex-1 text-center sm:text-left">
-                  <div className="text-sm font-semibold">Set your brand colors &amp; fonts in the editor</div>
-                  <div className="text-xs text-white/40 mt-0.5">Open any design → Brand tab. Saved locally, applied anywhere.</div>
+                  <div className="text-sm font-semibold">Defina as cores e fontes do seu canal no editor</div>
+                  <div className="text-xs text-white/40 mt-0.5">Abra qualquer thumbnail → aba Brand. Tudo fica salvo localmente no seu navegador.</div>
                 </div>
                 <Button
                   variant="outline"
@@ -880,47 +744,25 @@ export function Dashboard() {
                   onClick={() => {
                     const first = filteredDesigns[0] ?? null
                     if (first) void openDesign(first.id)
-                    else toast({ title: 'Open a design first, then click the Brand tab' })
+                    else void startBlank(1280, 720, 'Thumbnail YouTube HD')
                   }}
                 >
-                  Open editor
+                  Abrir editor
                 </Button>
               </div>
             </section>
-
-            {/* ── AI agents (MCP) ── */}
-            <McpCard />
           </Fragment>
         ) : (
           <Fragment key={section}>
-            {/* ── v0.8: database setup banner (host switch / missing migration) ── */}
-            {dbIssue && (
-              <section className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 flex items-start gap-3">
-                <AlertTriangle className="size-5 text-amber-300 shrink-0 mt-0.5" />
-                <div className="text-sm">
-                  <p className="font-semibold text-amber-200">Database needs attention</p>
-                  <p className="text-white/70 mt-1">
-                    Designs and templates can’t be saved until the database is set up on this host.
-                    Run <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">npm run db:setup</code> in the project
-                    (migrations + template seed), then reload. Full diagnosis:{' '}
-                    <a href="/api/health" target="_blank" rel="noreferrer" className="underline text-amber-200 hover:text-amber-100">
-                      /api/health
-                    </a>
-                  </p>
-                </div>
-              </section>
-            )}
-
             {/* ── Recent designs ── */}
             <section id="cv-recents" className={cn(projectsFirst ? 'pt-6' : 'pt-12', 'scroll-mt-20')}>
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <h2 className="text-xl font-bold">
                   {activeFolder
-                    ? (folders ?? []).find((f) => f.id === activeFolder)?.name ?? 'Folder'
-                    : 'Recent designs'}
+                    ? (folders ?? []).find((f) => f.id === activeFolder)?.name ?? 'Pasta'
+                    : 'Seus designs recentes'}
                 </h2>
-                {/* v0.4: canva-style sort control */}
-                <div className="flex items-center gap-1 rounded-full border border-white/10 p-0.5" role="group" aria-label="Sort designs">
+                <div className="flex items-center gap-1 rounded-full border border-white/10 p-0.5" role="group" aria-label="Ordenar designs">
                   {(['recent', 'name'] as const).map((mode) => (
                     <button
                       key={mode}
@@ -931,7 +773,7 @@ export function Dashboard() {
                       )}
                       aria-pressed={sort === mode}
                     >
-                      {mode === 'recent' ? 'Recent' : 'Name'}
+                      {mode === 'recent' ? 'Recentes' : 'Nome'}
                     </button>
                   ))}
                 </div>

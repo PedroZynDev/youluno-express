@@ -185,62 +185,14 @@ export default function Editor() {
         if (withThumbnail) {
           thumbnail = (await canvasBridge.captureThumbnail?.()) ?? (await captureThumbnail().catch(() => null))
         }
-        const res = await fetch(`/api/designs/${state.designId}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: state.designName,
-            pages: state.pages,
-            // v0.31.2 (issue #123): the canvas dimensions are document
-            // truth, saved like `name` — Magic Resize updates them in the
-            // store, and the save used to carry only the relaid pages, so
-            // the reopened canvas kept the old size with moved elements
-            width: state.width,
-            height: state.height,
-            baseUpdatedAt: state.baseUpdatedAt,
-            ...(thumbnail ? { thumbnail } : {}),
-            // v0.32.1: the apply flow's pending contract rides THIS save —
-            // the server normalizes it ('reject' mode: over-limit is
-            // refused, never weakened) and verifies it against the
-            // saved pages (proof, not a claim)
-            ...(state.aiPendingProvenance ? { aiProvenance: state.aiPendingProvenance } : {}),
-          }),
+        const { saveDesignLocal } = await import('@/components/dashboard/hooks')
+        const saved = saveDesignLocal(state.designId, {
+          name: state.designName,
+          pages: state.pages,
+          width: state.width,
+          height: state.height,
+          ...(thumbnail ? { thumbnail } : {}),
         })
-        if (!res.ok) throw new Error('save failed')
-        const saved = (await res.json()) as {
-          updatedAt?: string
-          merged?: boolean
-          pages?: PageData[]
-          aiProvenance?: unknown
-          aiProvenanceRejected?: string
-        }
-        // v0.32.1: the contract was stored or explicitly rejected —
-        // either way the pending payload is settled (a rejection is
-        // surfaced, never silently retried into a weakened store)
-        if (saved.aiProvenance !== undefined || saved.aiProvenanceRejected !== undefined) {
-          if (saved.aiProvenanceRejected) {
-            toast({
-              title: 'AI contract not saved',
-              description: saved.aiProvenanceRejected.slice(0, 160),
-              variant: 'destructive',
-            })
-          }
-          useEditorStore.getState().setAIPendingProvenance(null)
-        }
-        // v0.10: the server merged our pages with concurrent edits — adopt
-        // the merged result (applying through the merge gate is a no-op for
-        // our own content and pulls in the kept remote parts)
-        if (saved.merged && Array.isArray(saved.pages) && saved.pages.length) {
-          useEditorStore.getState().applyRemoteOp({
-            seq: 0,
-            id: `save-merge-${Date.now()}`,
-            designId: state.designId,
-            actorId: 'server-merge',
-            kind: 'pages:replace',
-            payload: { pages: saved.pages },
-            createdAt: new Date().toISOString(),
-          })
-        }
         useEditorStore.getState().setBaseUpdatedAt(saved.updatedAt ?? null)
         useEditorStore.getState().markSaved(ackVersion)
         return true

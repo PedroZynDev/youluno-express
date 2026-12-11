@@ -14,18 +14,11 @@ export interface ResizePreset {
 
 /** Canva Magic-Resize channel presets (2026 set). */
 export const RESIZE_PRESETS: ResizePreset[] = [
-  { name: 'Instagram Story', short: 'Story', w: 1080, h: 1920, group: 'story' },
-  { name: 'YouTube Short', short: 'Short', w: 1080, h: 1920, group: 'story' },
-  { name: 'TikTok', short: 'TikTok', w: 1080, h: 1920, group: 'story' },
-  { name: 'Instagram Post', short: 'Post', w: 1080, h: 1080, group: 'post' },
-  { name: 'Instagram Portrait', short: 'Portrait', w: 1080, h: 1350, group: 'post' },
-  { name: 'Facebook Post', short: 'Facebook', w: 1200, h: 630, group: 'post' },
-  { name: 'X / Twitter Post', short: 'X post', w: 1600, h: 900, group: 'post' },
-  { name: 'Presentation 16:9', short: 'Deck', w: 1920, h: 1080, group: 'doc' },
-  { name: 'A4 Document', short: 'A4', w: 1240, h: 1754, group: 'doc' },
-  { name: 'Poster A3', short: 'Poster', w: 1587, h: 2245, group: 'print' },
-  { name: 'Business Card', short: 'Card', w: 1050, h: 600, group: 'print' },
-  { name: 'YouTube Thumbnail', short: 'Thumb', w: 1280, h: 720, group: 'post' },
+  { name: 'Thumbnail YouTube HD (16:9)', short: 'HD 16:9', w: 1280, h: 720, group: 'post' },
+  { name: 'Thumbnail YouTube Full HD (16:9)', short: 'FHD 16:9', w: 1920, h: 1080, group: 'post' },
+  { name: 'Thumbnail YouTube 4K (16:9)', short: '4K 16:9', w: 3840, h: 2160, group: 'post' },
+  { name: 'Tela Final YouTube (16:9)', short: 'Tela Final', w: 1920, h: 1080, group: 'post' },
+  { name: 'Banner do Canal YouTube (16:9)', short: 'Banner', w: 2560, h: 1440, group: 'post' },
 ]
 
 const relCenter = (pos: number, size: number, oldTotal: number) => (pos + size / 2) / oldTotal
